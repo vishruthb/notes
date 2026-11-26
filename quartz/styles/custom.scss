@@ -801,12 +801,15 @@ article > .markdown-preview-view > :first-child :is(h1, h2, h3) {
     width: 100%;
     max-width: 200px;
     aspect-ratio: 1;
-    margin-left: -6px; // optical: the ring's inset would otherwise read as indentation
     overflow: visible;
 
-    line {
+    path {
+      fill: none;
       stroke: var(--lightgray);
       stroke-width: 1;
+      stroke-linecap: round;
+      // hairlines stay hairlines however the drawing is framed
+      vector-effect: non-scaling-stroke;
       transition:
         stroke 0.15s ease,
         opacity 0.15s ease;
@@ -815,8 +818,14 @@ article > .markdown-preview-view > :first-child :is(h1, h2, h3) {
         stroke-dasharray: 2 3;
       }
 
+      // out to the notes two links away
+      &.far {
+        opacity: 0.7;
+      }
+
       &.is-active {
         stroke: var(--secondary);
+        opacity: 1;
       }
     }
 
@@ -841,6 +850,10 @@ article > .markdown-preview-view > :first-child :is(h1, h2, h3) {
           transform 0.15s ease;
       }
 
+      &.far .dot {
+        fill: var(--lightgray);
+      }
+
       &.is-active .dot,
       &:focus-visible .dot {
         fill: var(--secondary);
@@ -851,7 +864,7 @@ article > .markdown-preview-view > :first-child :is(h1, h2, h3) {
 
   // with one note in focus, the rest step back
   &.is-focused > svg {
-    line:not(.is-active) {
+    path:not(.is-active) {
       opacity: 0.45;
     }
 
