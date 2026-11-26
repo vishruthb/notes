@@ -1,7 +1,7 @@
 # set counting problem
 calculate the union of multiple sets while avoiding overcounting.
 
-# theory:
+# theory
 to count the union of two sets $A$ and $B$, the inclusion-exclusion principle is applied as:
 
 $$

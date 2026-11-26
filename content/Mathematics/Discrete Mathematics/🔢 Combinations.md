@@ -1,7 +1,6 @@
 # counting problem
 determine the number of ways to select objects where the order **does not matter.**
-
-# theory:
+# theory
 the number of ways to choose $r$ objects from a set of $n$ distinct objects is given by:
 
 $$
