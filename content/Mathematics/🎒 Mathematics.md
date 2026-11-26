@@ -1,3 +1,3 @@
-mathematics is the foundation for reasoning about computation, randomness, and discrete structures.
-- [[🐽 Discrete Mathematics|🐽 discrete mathematics]] is a suite of counting and combinatorial techniques used to analyze finite structures and solve problems in algorithms and complexity.
-- [[🥡 Probability Theory|🥡 probability theory]] studies randomness, modeling events, distributions, and guiding decisions under uncertain conditions.
+Mathematics is the foundation for reasoning about computation, randomness, and discrete structures.
+- [[🐽 Discrete Mathematics|🐽 Discrete mathematics]] is a suite of counting and combinatorial techniques used to analyze finite structures and solve problems in algorithms and complexity.
+- [[🥡 Probability Theory|🥡 Probability theory]] studies randomness, modeling events, distributions, and guiding decisions under uncertain conditions.

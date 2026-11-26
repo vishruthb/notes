@@ -1,11 +1,11 @@
-# shortest path problem
-find the shortest path from a source node to all other nodes in a graph with non-negative edge weights.
-# theory
-use a priority queue to efficiently extract the node with the smallest tentative distance and updates the distances of its neighbors if a shorter path is found.
-## key operations:
+# Shortest path problem
+Find the shortest path from a source node to all other nodes in a graph with non-negative edge weights.
+# Theory
+Use a priority queue to efficiently extract the node with the smallest tentative distance and updates the distances of its neighbors if a shorter path is found.
+## Key operations:
 - **`deletemin(H)`**: retrieves the vertex with the smallest distance from the priority queue.
 - **`decreasekey(H, u)`**: updates a vertex's distance in the queue if a shorter path is found.
-# implementation
+# Implementation
 ```python
 import heapq
 
@@ -39,10 +39,10 @@ def dijkstra(graph, source):
 
     return dist
 ```
-## runtime
-- **priority queue operations**:
+## Runtime
+- **Priority queue operations**:
 	- `deletemin`: $O(\log V)$
 	- `decreasekey`: $(O(\log V)$
-- **overall complexity**:
-	- binary heap: $(O((V + E) \log V)$
-	- array (naive): $O(V^2)$
+- **Overall complexity**:
+	- Binary heap: $(O((V + E) \log V)$
+	- Array (naive): $O(V^2)$

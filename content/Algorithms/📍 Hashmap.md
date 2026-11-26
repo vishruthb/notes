@@ -1,8 +1,8 @@
-# map problem
-maintain a set of key-value pairs with quick insertion, removal, and retrieval.
-# theory
-are data structures indexed through **key-value pairs** with quick retrieval, insertion, and deletion. to handle collisions, we can use **chaining** (where each slot holds a list of items that hashed to the same slot) or **open addressing** (where a collision triggers a sequence to find an empty slot).
-# implementation
+# Map problem
+Maintain a set of key-value pairs with quick insertion, removal, and retrieval.
+# Theory
+Are data structures indexed through **key-value pairs** with quick retrieval, insertion, and deletion. To handle collisions, we can use **chaining** (where each slot holds a list of items that hashed to the same slot) or **open addressing** (where a collision triggers a sequence to find an empty slot).
+# Implementation
 ```python
 class Node:
     def __init__(self, key, value):
@@ -93,5 +93,5 @@ class HashTable:
 
         self.table = new_table
 ```
-# runtime
-all operations in the best case are $O(1)$ when there are no collisions, or if the resolution is efficient.
+# Runtime
+All operations in the best case are $O(1)$ when there are no collisions, or if the resolution is efficient.

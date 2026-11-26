@@ -1,9 +1,9 @@
-# theory
-a stack works as **last-in, first-out (lifo)**.
+# Theory
+A stack works as **last-in, first-out (LIFO)**.
 
-the `insert` operation for a stack is often called `push`, and `delete` operation is usually `pop`. an attempt to pop an empty stack results in an **underflow**, and if the top index value exceeds the size of the stack, we get an **overflow**.
+The `insert` operation for a stack is often called `push`, and `delete` operation is usually `pop`. An attempt to pop an empty stack results in an **underflow**, and if the top index value exceeds the size of the stack, we get an **overflow**.
 
-# implementation
+# Implementation
 ```python
 # using a singly linked list
 
@@ -47,8 +47,8 @@ class Stack:
 		return remove.value
 ```
 
-# runtime
-all above operations are in $O(1)$ time.
-# further notes
-- **advantage:** efficient for adding/removing elements. can be used to reverse the order of elements, implement undo/redo functions, etc.
-- **drawback:** does not provide fast access to elements other than the top element, not efficient for searching (need to pop one by one until specific element is found).
+# Runtime
+All above operations are in $O(1)$ time.
+# Further notes
+- **Advantage:** efficient for adding/removing elements. Can be used to reverse the order of elements, implement undo/redo functions, etc.
+- **Drawback:** does not provide fast access to elements other than the top element, not efficient for searching (need to pop one by one until specific element is found).

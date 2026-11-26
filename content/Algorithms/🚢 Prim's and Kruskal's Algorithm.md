@@ -1,17 +1,17 @@
-# minimum spanning tree (mst) problem
-find the minimum spanning tree of a connected graph, ensuring that all vertices are connected with the minimum total edge weight.
+# Minimum spanning tree (MST) problem
+Find the minimum spanning tree of a connected graph, ensuring that all vertices are connected with the minimum total edge weight.
 
-## theory
-a minimum spanning tree (mst) connects all vertices of a graph with the smallest possible total edge weight, without creating any cycles. two common algorithms for solving the mst problem are **kruskal's algorithm** and **prim's algorithm**.
+## Theory
+A minimum spanning tree (MST) connects all vertices of a graph with the smallest possible total edge weight, without creating any cycles. Two common algorithms for solving the MST problem are **Kruskal's algorithm** and **Prim's algorithm**.
 
-### **kruskal’s algorithm**
-a greedy approach that processes edges in ascending order of weights and adds them to the mst if they do not form a cycle.
+### **Kruskal’s algorithm**
+A greedy approach that processes edges in ascending order of weights and adds them to the MST if they do not form a cycle.
 
-### **prim’s algorithm**
-another greedy approach that grows the mst by starting from any arbitrary node and adding the smallest edge that connects a new vertex to the current tree.
+### **Prim’s algorithm**
+Another greedy approach that grows the MST by starting from any arbitrary node and adding the smallest edge that connects a new vertex to the current tree.
 
-# implementation
-## kruskal’s algorithm
+# Implementation
+## Kruskal’s algorithm
 
 ```python
 class UnionFind:
@@ -65,12 +65,12 @@ def kruskal(graph, num_vertices):
     return mst, total_weight
 ```
 
-### runtime:
-- sorting edges: $(O(E \log V)$
-- union-find operations: $O(E \cdot \alpha(V))$, where $\alpha$ is the inverse ackermann function. find takes the height of the tree, which we can prove to be up to $O(\lg(n))$, where $n$ is the number of vertices $|V|$.
-- **overall**: $O(E \log V)$
+### Runtime:
+- Sorting edges: $(O(E \log V)$
+- Union-find operations: $O(E \cdot \alpha(V))$, where $\alpha$ is the inverse Ackermann function. find takes the height of the tree, which we can prove to be up to $O(\lg(n))$, where $n$ is the number of vertices $|V|$.
+- **Overall**: $O(E \log V)$
 
-## prim’s algorithm
+## Prim’s algorithm
 
 ```python
 import heapq
@@ -109,16 +109,16 @@ def prim(graph, num_vertices):
     return mst, total_weight
 ```
 
-### runtime:
-- priority queue operations: $O(E \log V)$
-- **overall**: $(O(E \log V)$
+### Runtime:
+- Priority queue operations: $O(E \log V)$
+- **Overall**: $(O(E \log V)$
 
-# notes
+# Notes
 
-| **aspect**     | **kruskal's**  | **prim's**                 |
+| **Aspect**     | **Kruskal's**  | **Prim's**                 |
 | -------------- | -------------- | -------------------------- |
-| approach       | greedy by edge | greedy by growing the tree |
-| data structure | union-find     | priority queue             |
-| best for       | sparse graphs  | dense graphs               |
-| runtime        | $O(E \log E)$  | $O(E \log V)$              |
+| Approach       | Greedy by edge | Greedy by growing the tree |
+| Data structure | Union-find     | Priority queue             |
+| Best for       | Sparse graphs  | Dense graphs               |
+| Runtime        | $O(E \log E)$  | $O(E \log V)$              |
 

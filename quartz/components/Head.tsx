@@ -5,6 +5,23 @@ import { googleFontHref, googleFontSubsetHref } from "../util/theme"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
 import { unescapeHTML } from "../util/escape"
 
+// An emoji at the start of a title: a pictograph, optionally followed by a variation
+// selector, a skin tone, or further pictographs joined with zero-width joiners.
+const LEADING_EMOJI =
+  /^(\p{Extended_Pictographic}(?:\uFE0F|[\u{1F3FB}-\u{1F3FF}]|\u200D\p{Extended_Pictographic})*)\s*/u
+
+function splitLeadingEmoji(title: string): [emoji: string | undefined, rest: string] {
+  const match = title.match(LEADING_EMOJI)
+  // a title that is nothing but an emoji stays as it is
+  if (!match || match[0].length === title.length) return [undefined, title]
+  return [match[1], title.slice(match[0].length)]
+}
+
+function emojiIcon(emoji: string): string {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">${emoji}</text></svg>`
+  return `data:image/svg+xml,${encodeURIComponent(svg)}`
+}
+
 export default (() => {
   const Head: QuartzComponent = ({
     cfg,
@@ -13,8 +30,12 @@ export default (() => {
     ctx,
   }: QuartzComponentProps) => {
     const titleSuffix = cfg.pageTitleSuffix ?? ""
-    const title =
-      (fileData.frontmatter?.title ?? i18n(cfg.locale).propertyDefaults.title) + titleSuffix
+    // "⛰️ Heaps" is shown in the tab as the ⛰️ icon and the title "Heaps";
+    // the home page carries the site's name.
+    const [emoji, plainTitle] = splitLeadingEmoji(
+      fileData.frontmatter?.title ?? i18n(cfg.locale).propertyDefaults.title,
+    )
+    const title = (fileData.slug === "index" ? cfg.pageTitle : plainTitle) + titleSuffix
     const description =
       fileData.frontmatter?.socialDescription ??
       fileData.frontmatter?.description ??
@@ -25,7 +46,10 @@ export default (() => {
     const url = new URL(`https://${cfg.baseUrl ?? "example.com"}`)
     const path = url.pathname as FullSlug
     const baseDir = fileData.slug === "404" ? path : pathToRoot(fileData.slug!)
-    const iconPath = joinSegments(baseDir, "static/icon.png")
+    // fonts every page needs for its first paint (declared in styles/custom.scss)
+    const preloadFonts = ["ABCDiatype-Regular.woff2", "ABCOtto-Regular.woff2"].map((font) =>
+      joinSegments(baseDir, "static/font", font),
+    )
 
     // The page's public URL, as the sitemap lists it: `folder/` for `folder/index`,
     // no `index` for the home page, encoded.
@@ -107,7 +131,17 @@ export default (() => {
           </>
         )}
 
-        <link rel="icon" href={iconPath} />
+        {/* favicon.ico (from static/icon.png) for browsers without SVG icons, then the SVG:
+            the note's own emoji when its title starts with one, else the site's cube */}
+        <link rel="icon" href={joinSegments(baseDir, "favicon.ico")} sizes="48x48" />
+        <link
+          rel="icon"
+          type="image/svg+xml"
+          href={emoji ? emojiIcon(emoji) : joinSegments(baseDir, "static/favicon.svg")}
+        />
+        {preloadFonts.map((href) => (
+          <link rel="preload" href={href} as="font" type="font/woff2" crossOrigin="anonymous" />
+        ))}
         <meta name="description" content={description} />
         <meta name="generator" content="Quartz" />
 

@@ -1,28 +1,28 @@
-# theory
-haskell programs are basically just sets of equations.
-### function equations
+# Theory
+Haskell programs are basically just sets of equations.
+### Function equations
 ```haskell
 -- multiple equations, chosen top‑to‑bottom
 fact 0 = 1
 fact n = n * fact (n-1)
 ```
-### guards
+### Guards
 ```haskell
 signum x | x > 0  =  1
          | x == 0 =  0
          | x < 0  = -1
 ```
-### local bindings
+### Local bindings
 ```haskell
 let y = x + 1 in y * y        -- expression‑level
 
 foo x = result
   where result = x * x        -- equation‑level
 ```
-### pattern matching rules
-- **left‑linearity** – no repeated variables.
-- patterns tried in order, first match wins.
-# implementation
+### Pattern matching rules
+- **Left‑linearity** – no repeated variables.
+- Patterns tried in order, first match wins.
+# Implementation
 ```haskell
 (\x -> e) y     ==  let x = y in e
 x : xs          ==  (:) x xs

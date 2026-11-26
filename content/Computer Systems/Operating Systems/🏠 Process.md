@@ -1,70 +1,70 @@
-concept of a process is separate from its execution state:
-- process: address space, privileges, resources, etc.
-- execution state: pc, sp, registers
-execution state is called [[🧍🏼‍♂️Threads|🧍🏼‍♂️threads]]
-# components
-serves as the os's container for a program's execution environment (an instance of a program in execution), storing all state information for the program:
-- a memory address in space
-- code and data for the executing program
-- execution stack encapsulating state of procedure calls
-- program counter indicating next instruction
-- set of registers with current values
-- set of os resources => open files, network connections, etc.
+Concept of a process is separate from its execution state:
+- Process: address space, privileges, resources, etc.
+- Execution state: PC, SP, registers
+Execution state is called [[🧍🏼‍♂️Threads|🧍🏼‍♂️threads]]
+# Components
+Serves as the OS's container for a program's execution environment (an instance of a program in execution), storing all state information for the program:
+- A memory address in space
+- Code and data for the executing program
+- Execution stack encapsulating state of procedure calls
+- Program counter indicating next instruction
+- Set of registers with current values
+- Set of OS resources => open files, network connections, etc.
 
-naming: process id (pid)
-# address space
+Naming: process ID (PID)
+# Address space
 |               |                             |                      |
 | ------------- | --------------------------- | -------------------- |
-| 0xffffffff    | stack                       |                      |
-| &uarr;        | &darr; &uarr;               | stack pointer (sp)   |
-| address space | heap (dynamic memory alloc) |                      |
-| &darr;        | static data (data segment)  |                      |
-| 0x00000000    | code (text segment)         | program counter (pc) |
-# process state
-indicates what the process is currently doing:
-- **running**: executing instructions on the cpu, this process has control of the cpu. number of running processes at any given moment is dependent on the number of cpu cores.
-- **ready**: waiting to be assigned to the cpu, ready to execute, but another process is executing on the cpu
-- **waiting (blocked)**: waiting for some event to occur (e.g. i/o completion), most processes spend the majority of their time in this state (sleeping).
-process moves from state to state as it executes.
-# process control block (pcb)
-a *heavyweight abstraction* that tracks the many processes running simultaneously, providing a way for the os to represent a process in the kernel:
-- contains all the info about a process
-- memory management information
-- scheduling and execution information
-- i/o and file management
-# process creation
-every process is created by another process.
-- the `parent` process creates a `child` process using a sys call.
-- child inherits some properties from the parent (on unix: process user id, children execute with parent's privileges)
-- after creating a child, parent may either wait for the child to finish its task or continue in parallel
-- os creates the first process (e.g. `launchd` on macos, `init` or `systemd` on linux, all with pid 1)
-creation api:
-- create from scratch (windows)
-- clone from an existing process (unix)
+| 0xffffffff    | Stack                       |                      |
+| &uarr;        | &darr; &uarr;               | Stack pointer (SP)   |
+| Address space | Heap (dynamic memory alloc) |                      |
+| &darr;        | Static data (data segment)  |                      |
+| 0x00000000    | Code (text segment)         | Program counter (PC) |
+# Process state
+Indicates what the process is currently doing:
+- **Running**: executing instructions on the CPU, this process has control of the CPU. Number of running processes at any given moment is dependent on the number of CPU cores.
+- **Ready**: waiting to be assigned to the CPU, ready to execute, but another process is executing on the CPU
+- **Waiting (blocked)**: waiting for some event to occur (e.g. I/O completion), most processes spend the majority of their time in this state (sleeping).
+Process moves from state to state as it executes.
+# Process control block (PCB)
+A *heavyweight abstraction* that tracks the many processes running simultaneously, providing a way for the OS to represent a process in the kernel:
+- Contains all the info about a process
+- Memory management information
+- Scheduling and execution information
+- I/O and file management
+# Process creation
+Every process is created by another process.
+- The `parent` process creates a `child` process using a sys call.
+- Child inherits some properties from the parent (on Unix: process user ID, children execute with parent's privileges)
+- After creating a child, parent may either wait for the child to finish its task or continue in parallel
+- OS creates the first process (e.g. `launchd` on macOS, `init` or `systemd` on Linux, all with PID 1)
+Creation API:
+- Create from scratch (Windows)
+- Clone from an existing process (Unix)
 ## `CreateProcess`
-- sys call on windows for creating a process: `bool CreateProcess(char *prog, char *args)` (simplified)
-- creates and initializes:
-	- new pcb
-	- new address space
-- loads the program specified by `prog`
-- copies `args` into memory allocated in the address space
-- initializes the saved hardware context
-- sets process state as ready
+- Sys call on Windows for creating a process: `bool CreateProcess(char *prog, char *args)` (simplified)
+- Creates and initializes:
+	- New PCB
+	- New address space
+- Loads the program specified by `prog`
+- Copies `args` into memory allocated in the address space
+- Initializes the saved hardware context
+- Sets process state as ready
 ## `fork`
-- sys call in unix for creating a process: `int fork()`
+- Sys call in Unix for creating a process: `int fork()`
 - `fork()`:
-	- creates and initializes:
-		- new pcb
-		- new address space
-	- initializes the address space with a copy of the entire contents of the parent's address space
-	- initializes the kernel resources to point to the resources used by the parent (e.g. open files)
-	- initialize hardware context to be a copy of parent's
-	- sets process state as **ready**
-- process creation:
-	- creates a duplicate of the original process
-	- `fork()` returns twice, returning `0` to the child and the child's pid to the parent
-- useful when the child is cooperating with the parent, relies upon the parent's data to accomplish task
-- example: web server
+	- Creates and initializes:
+		- New PCB
+		- New address space
+	- Initializes the address space with a copy of the entire contents of the parent's address space
+	- Initializes the kernel resources to point to the resources used by the parent (e.g. open files)
+	- Initialize hardware context to be a copy of parent's
+	- Sets process state as **ready**
+- Process creation:
+	- Creates a duplicate of the original process
+	- `fork()` returns twice, returning `0` to the child and the child's PID to the parent
+- Useful when the child is cooperating with the parent, relies upon the parent's data to accomplish task
+- Example: web server
 ```c
 while (1) {
 	int sock = accept();
@@ -76,39 +76,39 @@ while (1) {
 	}
 }
 ```
-# starting a new program
-`exec` in unix. serves as the sys call for starting a program: `int exec(char *prog, char *argv[])`
-- stops the current process
-- loads the program `prog` into the process address space
-- initializes hardware context and args for the new program
-- files remain open
-- sets the process state as ready
-- **does not create a new process**, just replaces current process's memory image with a new program (new code, data, stack, etc. but same pid and key attributes)
-returns only if failed with an error code.
+# Starting a new program
+`exec` in Unix. Serves as the sys call for starting a program: `int exec(char *prog, char *argv[])`
+- Stops the current process
+- Loads the program `prog` into the process address space
+- Initializes hardware context and args for the new program
+- Files remain open
+- Sets the process state as ready
+- **Does not create a new process**, just replaces current process's memory image with a new program (new code, data, stack, etc. but same PID and key attributes)
+Returns only if failed with an error code.
 
 `fork()` creates a new process, and `exec()` in that child process loads the new program.
-# process termination
-- unix: `exit(int status)`
-- windows: `ExitProcess(int status)`
+# Process termination
+- Unix: `exit(int status)`
+- Windows: `ExitProcess(int status)`
 
-the os frees resources and terminates the process by:
-- closing open files and network connections
-- releasing allocated memory
-- terminating all threads
-- removes pcb from kernel data structures, delete
+The OS frees resources and terminates the process by:
+- Closing open files and network connections
+- Releasing allocated memory
+- Terminating all threads
+- Removes PCB from kernel data structures, delete
 
-process does not need to clean itself up, instead the os does it because it doesn't "trust" the process to do it itself.
+Process does not need to clean itself up, instead the OS does it because it doesn't "trust" the process to do it itself.
 
 # `wait()`
-- pauses the current process until any child process ends
+- Pauses the current process until any child process ends
 - `waitpid()` suspends until the specified child process ends
 - `wait()` returns the status code of the child
-- unix: every process must be collected by a parent after it finishes executing (and becomes a zombie process)
-- if a parent process exits before its child, the child becomes an orphan
-# communication between processes
-- at process creation time, parents get once chance to pass information via `fork()`
-- os provides mechanisms for communication
-	- ipc: inter-process communication, typically expensive due to sys calls
-	- message passing: explicit communication via `send()` and `recieve()` sys calls
-	- files: `read()` and `write()` sys calls
-	- shared memory for multiple processes that read/write to the same physical portion of memory, sys calls to allocate the shared region (e.g. `shm_open()`)
+- Unix: every process must be collected by a parent after it finishes executing (and becomes a zombie process)
+- If a parent process exits before its child, the child becomes an orphan
+# Communication between processes
+- At process creation time, parents get once chance to pass information via `fork()`
+- OS provides mechanisms for communication
+	- IPC: inter-process communication, typically expensive due to sys calls
+	- Message passing: explicit communication via `send()` and `recieve()` sys calls
+	- Files: `read()` and `write()` sys calls
+	- Shared memory for multiple processes that read/write to the same physical portion of memory, sys calls to allocate the shared region (e.g. `shm_open()`)

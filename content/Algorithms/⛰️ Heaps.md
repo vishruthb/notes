@@ -1,15 +1,15 @@
-# theory
-used to get the smallest element (min heap) whenever the element is popped. in a min-heap, for a node at index $i$, the left child is at index $2 \times i$, the right child is at index $2 \times i + 1$, and the parent is at index $i//2$.
+# Theory
+Used to get the smallest element (min heap) whenever the element is popped. In a min-heap, for a node at index $i$, the left child is at index $2 \times i$, the right child is at index $2 \times i + 1$, and the parent is at index $i//2$.
 
-## types
-- **maxheap**: the key present at the root node must be the **maximum** of all it's children.
-- **minheap**: key present at the root node must be the **minimum** among all of it's child keys.
+## Types
+- **Maxheap**: the key present at the root node must be the **maximum** of all it's children.
+- **Minheap**: key present at the root node must be the **minimum** among all of it's child keys.
 
 > [!note]
- > similar properties will be true for all subtrees in [[🌳 Binary Search Tree|🌳 binary search tree]], where each parent node has a value less than or equal to its children's values. thus, we're able to always access the smallest element at the root of the heap.
+ > Similar properties will be true for all subtrees in [[🌳 Binary Search Tree|🌳 binary search tree]], where each parent node has a value less than or equal to its children's values. Thus, we're able to always access the smallest element at the root of the heap.
 
-# implementation
-we can use the `heapq` module in python.
+# Implementation
+We can use the `heapq` module in Python.
 
 ```python
 import heapq
@@ -21,7 +21,7 @@ heapq.heappush(sample, 6) # [2, 3, 4, 5, 6, 7]
 heapq.heappop(sample) # pops and returns 2, the smallest element
 ```
 
-alternatively, we can design our own minimum heap (or priority queue) class.
+Alternatively, we can design our own minimum heap (or priority queue) class.
 
 ```python
 class MinHeap:
@@ -82,5 +82,5 @@ class MinHeap:
                 break
 
 ```
-# runtime
-insertion and deletion (of the smallest element) is in $O(\log(n))$.
+# Runtime
+Insertion and deletion (of the smallest element) is in $O(\log(n))$.

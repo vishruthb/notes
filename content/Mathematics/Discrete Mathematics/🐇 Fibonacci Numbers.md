@@ -1,8 +1,8 @@
-# theory:
-closed-form expression:
+# Theory:
+Closed-form expression:
 $$F_n = \frac{\phi^n - (-\phi)^{-n}}{\sqrt{5}}$$
-# tabulation
-bottom-up
+# Tabulation
+Bottom-up
 ```python
 def fib_dp(n):
     if n <= 1:
@@ -18,8 +18,8 @@ def fib_dp(n):
     return fib[n]
 ```
 
-# memoization
-cached recursion
+# Memoization
+Cached recursion
 ```python
 def fib_dp_memo(n, memo={}):
     if n <= 1:
@@ -30,10 +30,10 @@ def fib_dp_memo(n, memo={}):
     return memo[n]
 ```
 
-# runtime
+# Runtime
 
-| approach    | time   | space  |
+| Approach    | Time   | Space  |
 | ----------- | ------ | ------ |
-| tabulation  | $O(n)$ | $O(n)$ |
-| memoization | $O(n)$ | $O(1)$ |
+| Tabulation  | $O(n)$ | $O(n)$ |
+| Memoization | $O(n)$ | $O(1)$ |
 

@@ -1,3 +1,1069 @@
 @use "./variables.scss" as *;
 
-// put your custom CSS here!
+// ---------------------------------------------------------------------------
+// Fonts (theme.fontOrigin: local). Files live in quartz/static/font/; the two
+// needed for first paint are preloaded in quartz/components/Head.tsx.
+// ---------------------------------------------------------------------------
+@font-face {
+  font-family: "ABC Otto";
+  src: url("static/font/ABCOtto-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "ABC Diatype";
+  src: url("static/font/ABCDiatype-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "ABC Diatype";
+  src: url("static/font/ABCDiatype-Medium.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "ABC Diatype";
+  src: url("static/font/ABCDiatype-Bold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "ABC Diatype Mono";
+  src: url("static/font/ABCDiatypeMono-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "ABC Diatype Mono";
+  src: url("static/font/ABCDiatypeMono-Medium.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+// ---------------------------------------------------------------------------
+// Tokens. Colors from quartz.config.yaml arrive as --light, --lightgray,
+// --gray, --darkgray (body text), --dark (ink), --secondary (accent).
+// ---------------------------------------------------------------------------
+$sidebarWidth: 224px;
+$contentWidth: 800px;
+$contentPadding: 32px;
+$topSpace: 128px;
+
+:root {
+  --headerFont: "ABC Otto", "Times New Roman", Times, serif;
+  --titleFont: "ABC Otto", "Times New Roman", Times, serif;
+  --bodyFont:
+    "ABC Diatype", system-ui, -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --codeFont: "ABC Diatype Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --ink-strong: #201f23;
+  --nav: #8f8f91;
+  --card: #f2f2f3;
+  --code-bg: #f8f8f8;
+  --rule: color-mix(in srgb, var(--lightgray) 55%, transparent);
+  --accent-soft: color-mix(in srgb, var(--secondary) 35%, transparent);
+}
+
+// ---------------------------------------------------------------------------
+// Base type
+// ---------------------------------------------------------------------------
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-size: 15px;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: var(--bodyFont);
+  letter-spacing: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--secondary) 55%, transparent);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--secondary) 22%, transparent);
+  color: var(--dark);
+}
+
+// Otto ships in one weight, so headings never go bold
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--headerFont);
+  font-weight: 400;
+  color: var(--dark);
+  letter-spacing: -0.02em;
+}
+
+a {
+  font-weight: inherit;
+  transition: color 0.15s ease;
+}
+
+strong,
+b {
+  font-weight: 500;
+  color: var(--dark);
+}
+
+// ---------------------------------------------------------------------------
+// Layout: a fixed nav column on the left, the content column beside it.
+// ---------------------------------------------------------------------------
+.page {
+  max-width: none;
+
+  & > #quartz-body {
+    column-gap: 0;
+    row-gap: 0;
+    justify-content: center;
+
+    @media all and ($desktop) {
+      // the empty right column keeps the content where the reference puts it
+      grid-template-columns: $sidebarWidth minmax(0, $contentWidth) $sidebarWidth;
+    }
+
+    @media all and ($tablet) {
+      grid-template-columns: $sidebarWidth minmax(0, $contentWidth);
+      padding: 0;
+    }
+
+    @media all and ($mobile) {
+      padding: 0 24px;
+    }
+
+    & .sidebar {
+      gap: 0;
+      padding: $topSpace 12px 44px 28px;
+    }
+
+    & .sidebar.right {
+      gap: 28px;
+      padding: $topSpace 28px 44px 12px;
+
+      @media all and not ($desktop) {
+        // below the note on narrower screens
+        gap: 32px;
+        margin-top: 40px;
+        padding: 0 $contentPadding;
+      }
+
+      @media all and ($mobile) {
+        padding: 0;
+      }
+    }
+
+    & .page-header {
+      margin: $topSpace 0 0;
+    }
+
+    & .center,
+    & footer {
+      box-sizing: border-box;
+      padding-inline: $contentPadding;
+      border-inline: 1px solid var(--rule);
+    }
+
+    // the footer row takes whatever height is left, so the column rules reach the bottom
+    @media all and ($desktop) {
+      grid-template-rows: auto auto 1fr;
+    }
+
+    @media all and ($tablet) {
+      grid-template-rows: auto auto auto 1fr;
+    }
+
+    & footer {
+      margin: 0;
+      padding-bottom: 64px;
+    }
+
+    @media all and ($mobile) {
+      // a slim top bar: title on the left, search and menu on the right
+      & .sidebar.left {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        gap: 18px;
+        align-items: center;
+        margin: 0 -24px;
+        padding: 16px 24px;
+
+        // The frosted bar is a pseudo-element: a backdrop-filter on the sidebar itself would
+        // make it the containing block of the full-screen menu and search overlays inside it.
+        &::before {
+          content: "";
+          position: absolute;
+          inset: 0;
+          z-index: -1;
+          background: color-mix(in srgb, var(--light) 90%, transparent);
+          backdrop-filter: blur(8px);
+          -webkit-backdrop-filter: blur(8px);
+        }
+      }
+
+      & .page-header {
+        margin-top: 24px;
+      }
+
+      & .center,
+      & footer {
+        padding-inline: 0;
+        border-inline: 0;
+      }
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Sidebar: wordmark, nav tree, search
+// ---------------------------------------------------------------------------
+.page-title {
+  margin: 0;
+  font-family: var(--headerFont);
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+
+  a {
+    color: var(--dark);
+  }
+}
+
+.explorer {
+  margin-top: 18px;
+
+  // the list is the nav: no "Explorer" heading, and never left collapsed
+  button.desktop-explorer {
+    display: none;
+  }
+
+  @media all and not ($mobile) {
+    &.collapsed > .explorer-content {
+      height: auto;
+      visibility: visible;
+    }
+  }
+
+  button.mobile-explorer {
+    color: var(--dark);
+  }
+
+  @media all and ($mobile) {
+    // full-screen menu lines up with the page margins
+    .explorer-content {
+      padding: 4rem 24px 2rem;
+    }
+
+    // until the explorer script has run the menu is neither built nor marked closed:
+    // keep it off screen so it cannot cover the page while it loads
+    &:has(> .mobile-explorer.hide-until-loaded) > .explorer-content {
+      visibility: hidden;
+      transform: translateX(-100vw);
+      transition: none;
+    }
+  }
+
+  @media all and ($mobile) {
+    order: 3;
+    margin-top: 0;
+  }
+}
+
+.explorer-content {
+  margin-top: 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--lightgray) transparent;
+
+  ul li {
+    padding: 2.5px 0;
+  }
+
+  ul li > a,
+  .folder-container {
+    font-family: var(--bodyFont);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 21px;
+    letter-spacing: 0.02em;
+    color: var(--nav);
+    opacity: 1;
+    transition: color 0.15s ease;
+  }
+
+  ul li > a:hover,
+  ul li > a.active,
+  .folder-container:hover,
+  li:has(> .folder-outer.open) > .folder-container {
+    color: var(--ink-strong);
+  }
+
+  .folder-container div > button span {
+    line-height: 21px;
+  }
+
+  // chevron after the label, so every label lines up with the wordmark
+  .folder-icon {
+    order: 2;
+    margin: 0 0 0 6px;
+    color: inherit;
+    opacity: 0.55;
+
+    &:hover {
+      color: inherit;
+    }
+
+    > svg {
+      width: 9px;
+      height: 9px;
+    }
+  }
+
+  .folder-outer > ul {
+    margin: 2px 0 4px;
+    padding-left: 12px;
+    border-left: 1px solid var(--lightgray);
+  }
+
+  @media all and ($mobile) {
+    ul li > a,
+    .folder-container {
+      font-size: 16px;
+      line-height: 26px;
+    }
+
+    .folder-container div > button span {
+      line-height: 26px;
+    }
+  }
+}
+
+.search {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  margin-top: 24px;
+
+  > .search-button {
+    box-sizing: border-box;
+    width: 100%;
+    height: 30px;
+    padding: 0 9px;
+    gap: 7px;
+    border: 1px solid var(--lightgray);
+    border-radius: 6px;
+    background: var(--light);
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--nav);
+    transition:
+      color 0.15s ease,
+      border-color 0.15s ease;
+
+    > p {
+      margin: 0;
+      color: inherit;
+    }
+
+    svg {
+      width: 12px;
+      min-width: 12px;
+      margin: 0;
+
+      .search-path {
+        stroke: currentColor;
+        stroke-width: 2px;
+        transition: none;
+      }
+    }
+
+    &:hover,
+    &:focus-visible {
+      border-color: var(--gray);
+      color: var(--ink-strong);
+    }
+
+    // the border is the focus indicator; a ring on top of it reads as two outlines
+    &:focus-visible {
+      outline: none;
+    }
+  }
+
+  @media all and ($mobile) {
+    width: auto;
+    flex-grow: 0;
+    margin-top: 0;
+
+    > .search-button {
+      width: auto;
+      height: auto;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--dark);
+
+      > p {
+        display: none;
+      }
+
+      svg {
+        width: 17px;
+        min-width: 17px;
+      }
+    }
+  }
+}
+
+// "View Markdown": an icon button at the foot of the sidebar
+.md-toggle {
+  position: relative;
+  display: inline-flex;
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 4px;
+  border-radius: 6px;
+  color: var(--nav);
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
+
+  > svg {
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  &:hover,
+  &:focus-visible {
+    background: var(--card);
+    color: var(--ink-strong);
+  }
+
+  &[aria-pressed="true"] {
+    background: var(--lightgray);
+    color: var(--ink-strong);
+  }
+
+  > .md-toggle-tip {
+    position: absolute;
+    bottom: calc(100% + 4px);
+    left: 0;
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: var(--card);
+    color: var(--gray);
+    font-size: 12px;
+    line-height: 18px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+  }
+
+  &:hover > .md-toggle-tip,
+  &:focus-visible > .md-toggle-tip {
+    opacity: 1;
+  }
+
+  @media all and ($mobile) {
+    order: 2;
+    margin-top: 0;
+    padding: 2px;
+    color: var(--dark);
+
+    > .md-toggle-tip {
+      display: none;
+    }
+  }
+}
+
+// Markdown mode (set by quartz/site/scripts/viewMarkdown.inline.ts)
+pre.md-source {
+  display: none;
+  margin: 24px 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--codeFont);
+  font-size: 13px;
+  line-height: 1.65;
+  letter-spacing: 0;
+  color: var(--darkgray);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 4;
+}
+
+body.md-mode {
+  .center > article {
+    display: none;
+  }
+
+  pre.md-source {
+    display: block;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Page header
+// ---------------------------------------------------------------------------
+.article-title {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.content-meta {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--darkgray);
+
+  // reading time only: dates come from the filesystem and are not meaningful
+  time {
+    display: none;
+  }
+}
+
+.tags {
+  margin: 12px 0 0;
+
+  a.internal.tag-link {
+    padding: 1px 6px;
+    border-radius: 2px;
+    background: var(--card);
+    color: var(--darkgray);
+    font-size: 13px;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Prose (note body, and the same content inside link previews)
+// ---------------------------------------------------------------------------
+article,
+.popover > .popover-inner {
+  h1,
+  h2 {
+    font-family: var(--headerFont);
+    line-height: 1.5;
+  }
+
+  h1 {
+    margin: 40px 0 12px;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    margin: 32px 0 10px;
+    font-size: 18px;
+    letter-spacing: -0.015em;
+  }
+
+  h3,
+  h4,
+  h5,
+  h6 {
+    margin: 28px 0 8px;
+    font-family: var(--bodyFont);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: 0.02em;
+  }
+
+  h4,
+  h5,
+  h6 {
+    color: var(--darkgray);
+  }
+
+  p {
+    margin: 16px 0;
+  }
+
+  ul,
+  ol {
+    padding-left: 1.4em;
+  }
+
+  li {
+    margin: 4px 0;
+  }
+
+  a {
+    color: var(--secondary);
+    text-decoration: underline;
+    text-decoration-color: var(--accent-soft);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition:
+      color 0.15s ease,
+      text-decoration-color 0.15s ease;
+
+    &:hover {
+      color: var(--secondary);
+      text-decoration-color: currentColor;
+    }
+
+    &.internal {
+      padding: 0 3px;
+      border-radius: 2px;
+      line-height: inherit;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+
+    &.external .external-icon > path {
+      fill: currentColor;
+    }
+
+    // heading anchors are icons, not links in the text
+    &[role="anchor"] {
+      padding: 0;
+      background: none;
+      text-decoration: none;
+      color: var(--gray);
+    }
+  }
+
+  :not(pre) > code {
+    padding: 1px 4px;
+    border-radius: 3px;
+    background: var(--card);
+    color: var(--dark);
+    font-size: 0.87em;
+    letter-spacing: 0;
+  }
+
+  figure[data-rehype-pretty-code-figure] {
+    margin: 16px 0;
+  }
+
+  pre {
+    padding: 0 16px;
+    border: 0;
+    border-radius: 4px;
+    background: var(--code-bg);
+    letter-spacing: 0;
+
+    > code {
+      padding: 14px 0;
+      font-size: 13px;
+      line-height: 1.5;
+
+      // no line numbers
+      > [data-line] {
+        padding: 0;
+        border-left: 0;
+
+        &::before {
+          display: none;
+        }
+      }
+    }
+  }
+
+  blockquote {
+    margin: 16px 0;
+    padding-left: 16px;
+    border-left: 2px solid var(--lightgray);
+  }
+
+  hr {
+    margin: 40px 0;
+  }
+
+  img {
+    border-radius: 6px;
+  }
+
+  .table-container > table {
+    width: 100%;
+    margin: 16px 0;
+    padding: 0;
+    font-size: 14px;
+
+    th,
+    td {
+      padding: 8px 16px 8px 0;
+    }
+
+    th {
+      border-bottom: 1px solid var(--lightgray);
+      font-weight: 500;
+      color: var(--dark);
+    }
+  }
+
+  // one quiet callout style; the accent carries the icon and title
+  .callout {
+    --bg: var(--code-bg);
+    --border: transparent;
+    --color: var(--secondary);
+
+    margin: 16px 0;
+    border-radius: 4px;
+
+    .callout-title {
+      padding: 14px 0 0;
+      font-weight: 500;
+    }
+
+    .callout-content > :first-child {
+      margin-top: 8px;
+    }
+  }
+
+  .text-highlight {
+    border-radius: 2px;
+  }
+}
+
+// the first heading of a note sits close under the title block
+article > .markdown-preview-view > :first-child :is(h1, h2, h3) {
+  margin-top: 28px;
+}
+
+// ---------------------------------------------------------------------------
+// After the note: backlinks, footer
+// ---------------------------------------------------------------------------
+.note-graph,
+.backlinks {
+  > h3 {
+    margin: 0 0 8px;
+    font-family: var(--bodyFont);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 21px;
+    letter-spacing: 0.02em;
+    color: var(--ink-strong);
+  }
+}
+
+.note-graph {
+  > svg {
+    display: block;
+    width: 100%;
+    max-width: 200px;
+    aspect-ratio: 1;
+    margin-left: -6px; // optical: the ring's inset would otherwise read as indentation
+    overflow: visible;
+
+    line {
+      stroke: var(--lightgray);
+      stroke-width: 1;
+      transition:
+        stroke 0.15s ease,
+        opacity 0.15s ease;
+
+      &.chord {
+        stroke-dasharray: 2 3;
+      }
+
+      &.is-active {
+        stroke: var(--secondary);
+      }
+    }
+
+    .self {
+      fill: var(--secondary);
+    }
+
+    .note-graph-node {
+      cursor: pointer;
+      outline: none;
+
+      .hit {
+        fill: transparent;
+      }
+
+      .dot {
+        fill: var(--gray);
+        transform-box: fill-box;
+        transform-origin: center;
+        transition:
+          fill 0.15s ease,
+          transform 0.15s ease;
+      }
+
+      &.is-active .dot,
+      &:focus-visible .dot {
+        fill: var(--secondary);
+        transform: scale(1.5);
+      }
+    }
+  }
+
+  // with one note in focus, the rest step back
+  &.is-focused > svg {
+    line:not(.is-active) {
+      opacity: 0.45;
+    }
+
+    .note-graph-node:not(.is-active) .dot {
+      fill: var(--lightgray);
+    }
+  }
+
+  > .note-graph-caption {
+    min-height: 21px;
+    margin: 6px 0 0;
+    font-size: 13px;
+    line-height: 21px;
+    color: var(--gray);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &.is-focused > .note-graph-caption {
+    color: var(--ink-strong);
+  }
+}
+
+.backlinks {
+  > ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    > li {
+      margin: 0;
+      padding: 2.5px 0;
+
+      > a {
+        padding: 0;
+        background: none;
+        font-size: 14px;
+        line-height: 21px;
+        color: var(--nav);
+
+        &:hover {
+          color: var(--ink-strong);
+        }
+      }
+    }
+  }
+}
+
+.center > hr {
+  margin: 48px 0 0;
+}
+
+footer {
+  opacity: 1;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--gray);
+
+  > p {
+    margin: 20px 0 0;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+    text-underline-offset: 3px;
+
+    &:hover {
+      color: var(--dark);
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Folder and tag listings
+// ---------------------------------------------------------------------------
+.page-listing,
+[data-quartz-plugin="tag-page"] {
+  > p {
+    margin: 16px 0;
+  }
+
+  li.section-li {
+    margin: 0;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--rule);
+
+    > .section {
+      grid-template-columns: minmax(0, 1fr);
+
+      // dates come from the filesystem and are not meaningful
+      > .meta {
+        display: none;
+      }
+
+      > .desc > h2,
+      > .desc > h3 {
+        margin: 0;
+        font-family: var(--bodyFont);
+        font-size: 15px;
+        font-weight: 400;
+        line-height: 1.5;
+        letter-spacing: 0.02em;
+
+        > a {
+          padding: 0;
+          background: none;
+          color: var(--dark);
+          text-decoration: none;
+
+          &:hover {
+            color: var(--secondary);
+          }
+        }
+      }
+
+      > .tags {
+        display: none;
+      }
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Search dialog: one column, the field and its results as two quiet cards
+// ---------------------------------------------------------------------------
+.search > .search-container {
+  background: color-mix(in srgb, var(--light) 72%, transparent);
+  backdrop-filter: blur(3px);
+
+  > .search-space {
+    width: min(640px, calc(100% - 48px));
+    margin-top: $topSpace;
+
+    @media all and ($mobile) {
+      margin-top: 72px;
+    }
+
+    > .search-prompt > input {
+      height: 44px;
+      margin-bottom: 8px;
+      padding: 0 14px;
+      border: 1px solid var(--lightgray);
+      border-radius: 8px;
+      box-shadow:
+        0 1px 2px rgba(32, 31, 35, 0.04),
+        0 12px 32px rgba(32, 31, 35, 0.08);
+      font-size: 15px;
+      letter-spacing: 0.02em;
+      color: var(--dark);
+
+      &::placeholder {
+        color: var(--gray);
+      }
+
+      &:focus,
+      &:focus-visible {
+        border-color: var(--gray);
+        outline: none;
+      }
+    }
+
+    // inline completion sits exactly over the typed text
+    > .search-prompt > .ghost-text {
+      height: 44px;
+      padding: 0 14px;
+      font-size: 15px;
+      line-height: 44px;
+      letter-spacing: 0.02em;
+    }
+
+    > .search-prompt > .search-layout {
+      height: auto;
+      max-height: min(60vh, 520px);
+      border: 1px solid var(--lightgray);
+      border-radius: 8px;
+      box-shadow:
+        0 1px 2px rgba(32, 31, 35, 0.04),
+        0 12px 32px rgba(32, 31, 35, 0.08);
+
+      > .results-container {
+        padding: 6px;
+
+        .result-card {
+          padding: 9px 10px;
+          border-bottom: 0;
+          border-radius: 5px;
+          line-height: 1.45;
+          transition: background-color 0.12s ease;
+
+          &:hover,
+          &:focus,
+          &.focus {
+            background: var(--card);
+          }
+
+          > h3 {
+            font-family: var(--bodyFont);
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            color: var(--dark);
+          }
+
+          > p {
+            // two lines of context are enough to recognise a note
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            overflow: hidden;
+            margin-top: 2px;
+            font-size: 13px;
+            color: var(--darkgray);
+          }
+
+          > ul.tags {
+            display: none;
+          }
+        }
+      }
+    }
+  }
+
+  .highlight {
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--secondary) 18%, transparent);
+    color: inherit;
+  }
+}
+
+.popover > .popover-inner {
+  border-radius: 6px;
+  font-size: 14px;
+}

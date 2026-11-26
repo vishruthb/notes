@@ -1,8 +1,8 @@
-# traversal problem
-visit each vertex connected to a source node in a graph, ensuring all nodes are reached and detecting any cycles if they exist.
-# theory
-explore as far down a branch as possible before backtracking, using a recursive approach and a visited set to ensure each node is processed only once.
-# implementation
+# Traversal problem
+Visit each vertex connected to a source node in a graph, ensuring all nodes are reached and detecting any cycles if they exist.
+# Theory
+Explore as far down a branch as possible before backtracking, using a recursive approach and a visited set to ensure each node is processed only once.
+# Implementation
 ```python
 # adjacency list
 def dfs(s, adj):
@@ -37,15 +37,15 @@ def dfs(grid, r, c, visit):
     return count
 ```
 
-# runtime
+# Runtime
 $$O(V+E)$$
-dfs visits each vertex and edge once, leading to a linear time complexity relative to the number of vertices $V$ and edges $E$. space complexity is $O(V)$ due to the recursion stack and visited array.
+DFS visits each vertex and edge once, leading to a linear time complexity relative to the number of vertices $V$ and edges $E$. Space complexity is $O(V)$ due to the recursion stack and visited array.
 
-# other notes
-## terms
-- **pre/post numbers**: when nodes are entered/exited
-- **dfs forest**: represents tree relationships
-- **tree/forward edges**: go to descendants
-- **back edges**: return to ancestors => indicate cycles in directed graphs
-- **cross edges**: connect two unrelated dfs branches
-- **topological sort**: running dfs and ordering nodes by decreasing post numbers. guarantees that all edges go forward.
+# Other notes
+## Terms
+- **Pre/post numbers**: when nodes are entered/exited
+- **DFS forest**: represents tree relationships
+- **Tree/forward edges**: go to descendants
+- **Back edges**: return to ancestors => indicate cycles in directed graphs
+- **Cross edges**: connect two unrelated DFS branches
+- **Topological sort**: running DFS and ordering nodes by decreasing post numbers. Guarantees that all edges go forward.

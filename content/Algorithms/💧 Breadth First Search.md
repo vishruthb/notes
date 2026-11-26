@@ -1,8 +1,8 @@
-# shortest path problem
-visit each vertex connected to a source node in a graph, finding the shortest path from the source to all other nodes in an unweighted graph.
-# theory
-use a queue to explore vertices level by level, ensuring that the shortest path to each vertex is found by processing nodes in ascending distance order.
-# implementation
+# Shortest path problem
+Visit each vertex connected to a source node in a graph, finding the shortest path from the source to all other nodes in an unweighted graph.
+# Theory
+Use a queue to explore vertices level by level, ensuring that the shortest path to each vertex is found by processing nodes in ascending distance order.
+# Implementation
 ```python
 # adjacency list
 from collections import deque
@@ -42,6 +42,6 @@ def bfs(grid):
                 visit.add((r + dr, c + dc))
         length += 1
 ```
-# runtime
+# Runtime
 $$O(V+E)$$
-bfs visits each vertex and edge exactly once, resulting in a linear time complexity relative to the number of vertices $V$ and edges $E$. space complexity is $O(V)$ due to the queue and distance dictionary.
+BFS visits each vertex and edge exactly once, resulting in a linear time complexity relative to the number of vertices $V$ and edges $E$. Space complexity is $O(V)$ due to the queue and distance dictionary.

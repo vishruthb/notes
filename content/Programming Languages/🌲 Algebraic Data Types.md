@@ -1,12 +1,12 @@
-# theory
-algebraic data types (adts) build complex data from sums and products.
-- [[📦 Product Types|📦 product types]] combine fields (logical **and**).
-- [[🔀 Sum Types|🔀 sum types]] choose between constructors (logical **or**).
-- [[🌳 Recursive Types|🌳 recursive types]] reference themselves.
-- [[🌀 Polymorphic Data|🌀 polymorphic data]] abstracts over element types.
-### expressiveness
-tuples, lists, `Maybe`, `Either`, user trees—all adts.
-### example
+# Theory
+Algebraic data types (ADTs) build complex data from sums and products.
+- [[📦 Product Types|📦 Product types]] combine fields (logical **and**).
+- [[🔀 Sum Types|🔀 Sum types]] choose between constructors (logical **or**).
+- [[🌳 Recursive Types|🌳 Recursive types]] reference themselves.
+- [[🌀 Polymorphic Data|🌀 Polymorphic data]] abstracts over element types.
+### Expressiveness
+Tuples, lists, `Maybe`, `Either`, user trees—all ADTs.
+### Example
 ```haskell
 data Result a
   = Success a
@@ -14,12 +14,12 @@ data Result a
 ```
 
 > [!note]
-> pattern matching + compiler exhaustiveness = strong invariants.
-# implementation
-define once, then use in pattern matches, derive instances:
+> Pattern matching + compiler exhaustiveness = strong invariants.
+# Implementation
+Define once, then use in pattern matches, derive instances:
 ```haskell
 data Color = Red | Green | Blue
   deriving (Eq, Show)
 ```
 
-deriving saves boilerplate for `Eq`, `Ord`, `Read`, `Show`, etc.
+Deriving saves boilerplate for `Eq`, `Ord`, `Read`, `Show`, etc.

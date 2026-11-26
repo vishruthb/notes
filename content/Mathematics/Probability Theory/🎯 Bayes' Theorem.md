@@ -1,8 +1,8 @@
-# inverse probability problem
-calculate the conditional probability of an event, given prior knowledge.
+# Inverse probability problem
+Calculate the conditional probability of an event, given prior knowledge.
 
-# theory:
-bayes' theorem states that the probability of event $A$ given that $B$ has occurred is:
+# Theory:
+Bayes' theorem states that the probability of event $A$ given that $B$ has occurred is:
 
 $$
 P(A | B) = \frac{P(B | A) P(A)}{P(B)}

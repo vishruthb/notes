@@ -1,17 +1,17 @@
-a programming language construct that controls access to shared data while protecting its data from unstructured access. synchronization code is added by the compiler, enforced at runtime.
+A programming language construct that controls access to shared data while protecting its data from unstructured access. Synchronization code is added by the compiler, enforced at runtime.
 
-encapsulates:
-- shared data structures
-- procedures that operate on the shared data structures
-- synchronization between concurrent threads that invoke the procedures
+Encapsulates:
+- Shared data structures
+- Procedures that operate on the shared data structures
+- Synchronization between concurrent threads that invoke the procedures
 
-guarantees that threads accessing its data through its procedures interact only in legitimate ways.
-# semantics
-- guarantees mutual exclusion, only one thread can execute any monitor procedure at any time (thread is "in the monitor")
-- threads can use [[🔮 Condition Variables|🔮 condition variables]] within a monitor, if a thread blocks within a monitor, another one can enter
-# producer-consumer
-- locking is implicit, compiler adds the code.
-- equivalent to each procedure in the monitor calling `acquire()` on entry and `release()` on exit.
+Guarantees that threads accessing its data through its procedures interact only in legitimate ways.
+# Semantics
+- Guarantees mutual exclusion, only one thread can execute any monitor procedure at any time (thread is "in the monitor")
+- Threads can use [[🔮 Condition Variables|🔮 condition variables]] within a monitor, if a thread blocks within a monitor, another one can enter
+# Producer-consumer
+- Locking is implicit, compiler adds the code.
+- Equivalent to each procedure in the monitor calling `acquire()` on entry and `release()` on exit.
 
 ```c
 Monitor producer_consumer {

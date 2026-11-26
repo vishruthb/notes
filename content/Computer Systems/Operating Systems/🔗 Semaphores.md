@@ -1,23 +1,23 @@
-# producer-consumer problem
-aka **bounded buffer problem**
-- producer: generates resources
-- consumer: uses up resources
-- buffers: fixed-size, used to hold resources between production and consumption
+# Producer-consumer problem
+Aka **bounded buffer problem**
+- Producer: generates resources
+- Consumer: uses up resources
+- Buffers: fixed-size, used to hold resources between production and consumption
 
-problem is because producer and consumer can execute at different rates:
-- no serialization of one behind the other
-- there can be multiple producers and multiple consumers
-- tasks are independent
-- the buffer allows each to run without explicit handoff
+Problem is because producer and consumer can execute at different rates:
+- No serialization of one behind the other
+- There can be multiple producers and multiple consumers
+- Tasks are independent
+- The buffer allows each to run without explicit handoff
 
-**synchronization** allows us to ensure that concurrent producers and consumers access the buffer in a *correct way*.
-# theory
-semaphores are a synchronization variable that takes on non-negative integer values, and supports two operations:
+**Synchronization** allows us to ensure that concurrent producers and consumers access the buffer in a *correct way*.
+# Theory
+Semaphores are a synchronization variable that takes on non-negative integer values, and supports two operations:
 - `wait()`: an atomic operation that waits for the semaphore to become greater than 0, then decrements it by 1
 - `signal()`: an atomic operation that increments the semaphore by 1
-- initialize the semaphore to some value
-- cannot read the semaphore's value directly
-### spinning
+- Initialize the semaphore to some value
+- Cannot read the semaphore's value directly
+### Spinning
 ```c
 wait(s) {
 	while (s <= 0);
@@ -28,7 +28,7 @@ signal(s) {
 	s++;
 }
 ```
-### blocking
+### Blocking
 ```c
 wait(s) {
 	if (s <= 0)
@@ -42,57 +42,57 @@ signal(s) {
 	s++;
 }
 ```
-# blocking semaphores
-each semaphore is associated with a queue of waiting thread.
+# Blocking semaphores
+Each semaphore is associated with a queue of waiting thread.
 
 `wait()`:
-- if a semaphore is open (positive), thread continues
-- if a semaphore is closed (non-positive), thread blocks on queue
+- If a semaphore is open (positive), thread continues
+- If a semaphore is closed (non-positive), thread blocks on queue
 `signal()` opens the semaphore:
-- if a thread is waiting on the queue, the thread is unblocked
-- if no threads are waiting on the queue, the signal is remembered for the next thread
-- has "history", basically a counter to track surplus signals (i.e. the number of available permits/units of resources to be consumed by future `wait()` calls - see [[#implementation|implementation]])
-# types
-**binary semaphore**
-- represents access to a single resource
-- guarantees mutual exclusion to a critical section
-- behaves like a lock/mutex
+- If a thread is waiting on the queue, the thread is unblocked
+- If no threads are waiting on the queue, the signal is remembered for the next thread
+- Has "history", basically a counter to track surplus signals (i.e. the number of available permits/units of resources to be consumed by future `wait()` calls - see [[#implementation|implementation]])
+# Types
+**Binary semaphore**
+- Represents access to a single resource
+- Guarantees mutual exclusion to a critical section
+- Behaves like a lock/mutex
 
-**counting semaphore**
-- represents a resource with many units available
-- multiple threads can pass the semaphore at once
-- number of threads determined by the semaphore "count"
+**Counting semaphore**
+- Represents a resource with many units available
+- Multiple threads can pass the semaphore at once
+- Number of threads determined by the semaphore "count"
 
-binary has count $1$, counting has count = $N$
-# semaphores vs. locks
-semaphores have a value, enabling more semantics
-- when at most one, can be used for mutual exclusion (only 1 thread in a critical section)
-- when > 1, can allow multiple threads to access resources
+Binary has count $1$, counting has count = $N$
+# Semaphores vs. locks
+Semaphores have a value, enabling more semantics
+- When at most one, can be used for mutual exclusion (only 1 thread in a critical section)
+- When > 1, can allow multiple threads to access resources
 
-essentially, locks only provide mutual exclusion while semaphores can provide mutex **and** coordination, have a counting value, and can remember past signals (unlike [[🔮 Condition Variables|🔮 condition variables]]).
+Essentially, locks only provide mutual exclusion while semaphores can provide mutex **and** coordination, have a counting value, and can remember past signals (unlike [[🔮 Condition Variables|🔮 condition variables]]).
 
-**use cases:**
-- mutual exclusion - only 1 thread accessing a resource at a time
-- event sequencing / thread coordination - permit threads to wait for certain things to happen
-# producer-consumer with semaphores
+**Use cases:**
+- Mutual exclusion - only 1 thread accessing a resource at a time
+- Event sequencing / thread coordination - permit threads to wait for certain things to happen
+# Producer-consumer with semaphores
 - `signal(s)` increments s
 	- `s` value is how  many items have been produced
 - `wait(s)` will return without waiting only if s > 0
 
-constraints:
-- consumer must wait for the producer to produce items
-- producer must wait for the consumer to empty spaces
-- only one thread can manipulate the buffer at once
+Constraints:
+- Consumer must wait for the producer to produce items
+- Producer must wait for the consumer to empty spaces
+- Only one thread can manipulate the buffer at once
 
-we use a semaphore for first two constraints (`full_count` and `empty_count`), and a lock/semaphore for the third.
+We use a semaphore for first two constraints (`full_count` and `empty_count`), and a lock/semaphore for the third.
 
-we call `wait(empty)` before producing, `wait(mutex)` to enter the critical section, `signal(mutex)` after exiting the critical section, and `signal(full)` to notify consumers.
-# readers-writers problem
-an object is shared among several threads. some threads only read the object, others only write it. we can allow multiple readers, but only one writer.
+We call `wait(empty)` before producing, `wait(mutex)` to enter the critical section, `signal(mutex)` after exiting the critical section, and `signal(full)` to notify consumers.
+# Readers-writers problem
+An object is shared among several threads. Some threads only read the object, others only write it. We can allow multiple readers, but only one writer.
 
-using **semaphores** gives to constraints:
-- writers can only proceed if there no readers or writers
-- readers can only proceed if there are no writers
+Using **semaphores** gives to constraints:
+- Writers can only proceed if there no readers or writers
+- Readers can only proceed if there are no writers
 ```c
 int read_count = 0;
 semaphore mutex = 1;
@@ -122,7 +122,7 @@ read() {
 	signal(mutex);
 }
 ```
-# implementation
+# Implementation
 ```c
 struct semaphore {
     int   count = 1;
@@ -170,8 +170,8 @@ void signal(semaphore *s) {
     enable_interrupts();
 }
 ```
-# test-and-set
-an atomic hardware instruction that:
-1) reads the current value of a lock variable
-2) sets it to 'locked' (true)
-3) returns the previous value
+# Test-and-set
+An atomic hardware instruction that:
+1) Reads the current value of a lock variable
+2) Sets it to 'locked' (true)
+3) Returns the previous value
