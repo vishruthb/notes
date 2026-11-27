@@ -13,6 +13,7 @@ const SiteFooter: QuartzComponent = ({ displayClass }: QuartzComponentProps) => 
       <a href="https://vishruthb.github.io/" target="_blank" rel="noopener">
         Vishruth Bharath
       </a>
+      .
     </p>
   </footer>
 )
