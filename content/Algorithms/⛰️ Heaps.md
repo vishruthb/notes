@@ -1,13 +1,11 @@
 # Theory
 Used to get the smallest element (min heap) whenever the element is popped. In a min-heap, for a node at index $i$, the left child is at index $2 \times i$, the right child is at index $2 \times i + 1$, and the parent is at index $i//2$.
-
 ## Types
-- **Maxheap**: the key present at the root node must be the **maximum** of all it's children.
-- **Minheap**: key present at the root node must be the **minimum** among all of it's child keys.
+- **Maxheap**: the key present at the root node must be the **maximum** of all its children.
+- **Minheap**: key present at the root node must be the **minimum** among all of its child keys.
 
 > [!note]
- > Similar properties will be true for all subtrees in [[🌳 Binary Search Tree|🌳 binary search tree]], where each parent node has a value less than or equal to its children's values. Thus, we're able to always access the smallest element at the root of the heap.
-
+> Similar properties will be true for all subtrees in [[🌳 Binary Search Tree|🌳 binary search tree]], where each parent node has a value less than or equal to its children's values. Thus, we're able to always access the smallest element at the root of the heap.
 # Implementation
 We can use the `heapq` module in Python.
 
@@ -25,25 +23,25 @@ Alternatively, we can design our own minimum heap (or priority queue) class.
 
 ```python
 class MinHeap:
-	def __init__(self):
-		self,heap = [0]
+    def __init__(self):
+        self.heap = [0]
 
-	def push(self, val: int) -> None:
-		self.heap.append(val)
-		i = len(self.heap) - 1 # setting to index of new value being appended
+    def push(self, val: int) -> None:
+        self.heap.append(val)
+        i = len(self.heap) - 1 # setting to index of new value being appended
 
-		# now we percolate up
-		while i > 1 and self.heap[i] < self.heap[i // 2]:
-			self.heap[i], self.heap[i // 2] = self.heap[i  // 2], seelf.heap[i] # swap val with parent to maintain min-heap property
-			i = i // 2
+        # now we percolate up
+        while i > 1 and self.heap[i] < self.heap[i // 2]:
+            self.heap[i], self.heap[i // 2] = self.heap[i  // 2], self.heap[i] # swap val with parent to maintain min-heap property
+            i = i // 2
 
-	def pop(self) -> int:
-		if len(self.heap) <= 1:
-			return -1
-		if len(self.heap) == 2:
-			return self.heap.pop()
+    def pop(self) -> int:
+        if len(self.heap) <= 1:
+            return -1
+        if len(self.heap) == 2:
+            return self.heap.pop()
 
-	    res = self.heap[1]
+        res = self.heap[1]
         # move last value to root
         self.heap[1] = self.heap.pop()
         i = 1

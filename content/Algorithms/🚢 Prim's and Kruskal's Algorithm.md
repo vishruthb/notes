@@ -1,18 +1,13 @@
 # Minimum spanning tree (MST) problem
 Find the minimum spanning tree of a connected graph, ensuring that all vertices are connected with the minimum total edge weight.
-
 ## Theory
 A minimum spanning tree (MST) connects all vertices of a graph with the smallest possible total edge weight, without creating any cycles. Two common algorithms for solving the MST problem are **Kruskal's algorithm** and **Prim's algorithm**.
-
 ### **Kruskal’s algorithm**
 A greedy approach that processes edges in ascending order of weights and adds them to the MST if they do not form a cycle.
-
 ### **Prim’s algorithm**
 Another greedy approach that grows the MST by starting from any arbitrary node and adding the smallest edge that connects a new vertex to the current tree.
-
 # Implementation
 ## Kruskal’s algorithm
-
 ```python
 class UnionFind:
     def __init__(self, n):
@@ -64,14 +59,11 @@ def kruskal(graph, num_vertices):
 
     return mst, total_weight
 ```
-
 ### Runtime:
-- Sorting edges: $(O(E \log V)$
+- Sorting edges: $O(E \log V)$
 - Union-find operations: $O(E \cdot \alpha(V))$, where $\alpha$ is the inverse Ackermann function. find takes the height of the tree, which we can prove to be up to $O(\lg(n))$, where $n$ is the number of vertices $|V|$.
 - **Overall**: $O(E \log V)$
-
 ## Prim’s algorithm
-
 ```python
 import heapq
 
@@ -108,17 +100,13 @@ def prim(graph, num_vertices):
 
     return mst, total_weight
 ```
-
 ### Runtime:
 - Priority queue operations: $O(E \log V)$
-- **Overall**: $(O(E \log V)$
-
+- **Overall**: $O(E \log V)$
 # Notes
-
 | **Aspect**     | **Kruskal's**  | **Prim's**                 |
 | -------------- | -------------- | -------------------------- |
 | Approach       | Greedy by edge | Greedy by growing the tree |
 | Data structure | Union-find     | Priority queue             |
 | Best for       | Sparse graphs  | Dense graphs               |
 | Runtime        | $O(E \log E)$  | $O(E \log V)$              |
-

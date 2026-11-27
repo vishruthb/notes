@@ -78,14 +78,14 @@ Scheduling algorithm (aka policy) determines which thread to run.
 Situation in which a job is prevented from making progress because some other job has the resource it requires (e.g. CPU, lock). Usually a side effect of the scheduling algorithm, such as if a high priority process always prevents a low priority process from running. Can also be a side effect of synchronization, such as a constant supply of readers blocks out any writers.
 # Challenges
 - Jobs can have different run times
-- Jobs can arrival at different times
+- Jobs can arrive at different times
 - Scheduler can interrupt jobs
 - Jobs can use other resources besides the CPU (e.g. I/O)
 - The runtime of each job may not be known ahead of time
 # I/O
 Modern time-sharing OSes time slice threads on the ready list
 - A CPU-bound thread may use its entire quantum (e.g. 1 ms)
-- An IO-bound thread might only use part (e.g. 100 $\micro$s) then issue IO
+- An IO-bound thread might only use part (e.g. 100 $\mu$s) then issue IO
 - The IO-bound thread will go on a wait queue, goes back on the ready list when the IO completes
 # Overhead
 OS aims to minimize overhead:
@@ -93,10 +93,10 @@ OS aims to minimize overhead:
 - Overhead includes making a scheduling decision + context switch
 
 - Typical scheduling quantum: 1 ms
-- Typical context-switch time: 1 $\micro$s
+- Typical context-switch time: 1 $\mu$s
 # CPU utilization
 The fraction of time the system spends doing useful work. Time doing useful work / total time.
-- Quantum of 1 ms + context switch of 1 $\micro$s
+- Quantum of 1 ms + context switch of 1 $\mu$s
 # Scheduling in practice
 Challenges:
 - Multiple CPU cores

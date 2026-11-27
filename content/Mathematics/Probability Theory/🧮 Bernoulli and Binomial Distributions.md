@@ -1,6 +1,5 @@
 # Probability distribution problem
 Calculate the probability of a certain number of successes in independent trials.
-
 # Theory:
 - **Bernoulli trial**: a random experiment with two possible outcomes: success (with probability $p$) and failure (with probability $1 - p$).
 

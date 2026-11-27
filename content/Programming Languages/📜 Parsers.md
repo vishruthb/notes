@@ -1,6 +1,6 @@
 # Theory
 - **What is a parser?** A function that converts raw input (text, bytes …) into a structured value—e.g. an AST—while leaving the unconsumed suffix for later stages.
-- **Type model.** `haskell data Parser a = P (String -> [(a,String)])`
+- **Type model.** `data Parser a = P (String -> [(a,String)])`
     _List_ result supports _nondeterminism_ (many possible parses) and an empty list means failure.
 - **Composability problem.** Hand-rolled regexes or parser-generator grammars don’t compose; parser _combinators_ treat parsers as first-class values so you can build big parsers out of small ones.
 - **Monads(-ish).** `Parser` behaves like `State + []`: with `return` (inject) and `>>=` (bind) you sequence steps while threading the remaining input and branching over alternatives. Do-notation then hides the plumbing.

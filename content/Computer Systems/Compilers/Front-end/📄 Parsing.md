@@ -24,19 +24,18 @@ $\text{FIRST}(X)$ is just telling us what terminals can x start with.
 We want to find first(s). We start with s -> a z, so we look at first(a), which is a -> b d. We then look at first(b), which gives b -> x, which gives {x}. We also have b -> e, which gives {e} as well. Following the same process for d, we have {y, e}. Since both b and d can be e, then a can as well. That means that first(a) = {x, y, e}. However, s has z as well in s -> a z, so we conclude that first(s) = {x, y, z}.
 ### 2. Compute follow sets
 follow(x) sets tell us what terminals can appear immediately after x in any derivation.
-- Add EOF or $ to follow(start symbol)
+- Add EOF or \$ to follow(start symbol)
 - If there's a production a -> a b b, add first(b) minus e to follow(b)
 - If there's a production a -> a b or a -> a b b where e $\in$ first(b), we add follow(a) to follow(b)
 
-From the above example, we can start with follow(s) = {EOF}, as its the start symbol. We then go to s -> a z. follow(a) gets first(z) = {z}, so follow(a) = {z}. Next is a -> b d, follow(b) gets first(d), giving us follow(b) = {y}. Since d can be e, follow(b) also gets follow(a) = {z}, so follow(b) = {y, z}. Lastly, in a -> b d, follow(d) gets follow(a) = {z}, so follow(d) = {z}.
-
+From the above example, we can start with follow(s) = {EOF}, as it's the start symbol. We then go to s -> a z. follow(a) gets first(z) = {z}, so follow(a) = {z}. Next is a -> b d, follow(b) gets first(d), giving us follow(b) = {y}. Since d can be e, follow(b) also gets follow(a) = {z}, so follow(b) = {y, z}. Lastly, in a -> b d, follow(d) gets follow(a) = {z}, so follow(d) = {z}.
 ### 3. Compute first+ sets per production rule
 This is what actually goes in the table.
 - If e $\notin$ first(rhs), first+(a -> a) = first(a)
 - If e $\in$ first(rhs), first+(a -> a) = first(a) $\cup$ follow(a)
 
 If the right hand side can vanish entirely, then we'd choose this rule when we see anything that could follow a. Following the same example:
-- Rule 1: s -> a z. first(az) = {x, y, z}. No e. first+ = {x, y , z}.
+- Rule 1: s -> a z. first(az) = {x, y, z}. No e. first+ = {x, y, z}.
 - Rule 2: a -> b d. first(bd) = {x, y, e}. Since e is present, first+ = {x, y} $\cup$ follow(a) = {x, y, z}
 - Rule 3: b -> x, so first+ = {x}
 - Rule 4: b -> e, since e is present, first+ = follow(b) = {y, z}.
@@ -53,6 +52,6 @@ Now, all we need to do is just fill in the LL(1) table. For each rule a -> a, we
 | d   | err | 5   | 6   | err |
 
 > [!important]
-> A grammar is LL(1) iff no cell in this table has more than one rule. If two rules for the same nonterminal have overlapping first+ sets, we have a conflict and the grammar is LL(1).
+> A grammar is LL(1) iff no cell in this table has more than one rule. If two rules for the same nonterminal have overlapping first+ sets, we have a conflict and the grammar is not LL(1).
 
 The skeleton parser uses this table with a stack, pushing EOF then the start symbol. It loops if the top-of-stack is a terminal, matching it with current input and pop. If it is a nonterminal, we look up `TABLE[TOS, curr_word]`, pop TOS, and push the RHS in reverse order. It's done when both stack + input are EOF.

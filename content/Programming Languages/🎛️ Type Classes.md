@@ -2,7 +2,7 @@
 - **Purpose.** Type classes enable _ad-hoc polymorphism_: the same operator (e.g. `+`, `==`) can have different implementations for different types, unlike parametric polymorphism where one implementation works for all types.
 - **Constrained types.** A function’s type can be _qualified_ with a class constraint, e.g.
 ```haskell
-    (+) :: Num a => a -> a -> a
+(+) :: Num a => a -> a -> a
 ```
 
 Read “for any `a` that is an instance of `Num`.” Values whose type lacks the required instance cause the familiar _“no instance for …”_ error.

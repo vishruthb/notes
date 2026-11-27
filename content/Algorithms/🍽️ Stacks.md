@@ -2,7 +2,6 @@
 A stack works as **last-in, first-out (LIFO)**.
 
 The `insert` operation for a stack is often called `push`, and `delete` operation is usually `pop`. An attempt to pop an empty stack results in an **underflow**, and if the top index value exceeds the size of the stack, we get an **overflow**.
-
 # Implementation
 ```python
 # using a singly linked list
@@ -46,7 +45,6 @@ class Stack:
 		self.size -= 1
 		return remove.value
 ```
-
 # Runtime
 All above operations are in $O(1)$ time.
 # Further notes

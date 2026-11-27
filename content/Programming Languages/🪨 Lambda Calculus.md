@@ -41,9 +41,11 @@ Booleans:
 - `TRUE = \x y -> x`
 - `FALSE = \x y -> y`
 - `ITE = \b x y -> b x y` (if then else)
+
 Pairs:
 - `PAIR = \x y -> \b -> ITE b x y`
 - `FST p = p TRUE`, `SND p = p FALSE`
+
 Recursion (fix-point combinator):
 - `FIX = \stp -> (\x -> stp (x x)) (\x -> stp (x x))`
 - Allows for self-application that emulates recursion

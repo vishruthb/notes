@@ -6,7 +6,7 @@ A synchronization primitive that enables a queue of threads waiting for somethin
 Used in conjunction with **locks**. On creation, must specify which lock it is associated with, must hold the lock when invoking condition variable operations, and the lock will be atomically released and acquired during `wait()`.
 
 >[!warning]
->Condition variables are not for mutual exclusion, its instead handled by an associated lock.
+>Condition variables are not for mutual exclusion, it's instead handled by an associated lock.
 ### Contrast with [[🔗 Semaphores|🔗 semaphores]]
 - No counting involved in tracking how many times `signal()` was called.
 - Memoryless: if `signal()` is called when no thread is waiting, it does nothing and is lost. Semaphores on the other hand, remember and increment their count.
@@ -41,7 +41,7 @@ while (count == N)
 |                                         | `release()`                           |
 | Acquire lock and return from `signal()` |                                       |
 | `release()`                             |                                       |
-```C
+```c
 if (count == N)
 	wait(not_full);
 ```

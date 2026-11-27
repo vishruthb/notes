@@ -1,6 +1,5 @@
 # Partitioning problem++
 Determine the number of non-negative integer solutions to an equation.
-
 # Theory:
 The number of non-negative integer solutions to the equation:
 

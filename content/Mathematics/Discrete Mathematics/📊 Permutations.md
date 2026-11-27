@@ -1,6 +1,5 @@
 # Counting and arrangement problem
 Determine the number of ways to arrange objects where the order matters.
-
 # Theory:
 The number of ways to arrange $r$ objects from a set of $n$ distinct objects is given by:
 
@@ -11,7 +10,6 @@ $$
 where:
 - $n$ : total number of distinct objects
 - $r$ : number of objects to arrange
-
 # Multisets (permutations with repetition):
 If some elements are repeated, the number of distinct permutations is given by:
 

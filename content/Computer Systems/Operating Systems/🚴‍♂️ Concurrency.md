@@ -1,4 +1,4 @@
-Threads cooperate in multithreaded programs in order to share resources, access data structures like a memory cache in a webs server, and to coordinate their execution (relative execution). With multiple cooperating threads, we have non-deterministic results and scheduling order **does** matter.
+Threads cooperate in multithreaded programs in order to share resources, access data structures like a memory cache in a web server, and to coordinate their execution (relative execution). With multiple cooperating threads, we have non-deterministic results and scheduling order **does** matter.
 # Problems
 ### Race conditions
 Results depend on the timing execution of the code. Will only sometimes result in data corruption or some other incorrect behavior.

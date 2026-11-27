@@ -43,7 +43,7 @@ signal(s) {
 }
 ```
 # Blocking semaphores
-Each semaphore is associated with a queue of waiting thread.
+Each semaphore is associated with a queue of waiting threads.
 
 `wait()`:
 - If a semaphore is open (positive), thread continues
@@ -76,7 +76,7 @@ Essentially, locks only provide mutual exclusion while semaphores can provide mu
 - Event sequencing / thread coordination - permit threads to wait for certain things to happen
 # Producer-consumer with semaphores
 - `signal(s)` increments s
-	- `s` value is how  many items have been produced
+	- `s` value is how many items have been produced
 - `wait(s)` will return without waiting only if s > 0
 
 Constraints:
@@ -90,8 +90,8 @@ We call `wait(empty)` before producing, `wait(mutex)` to enter the critical sect
 # Readers-writers problem
 An object is shared among several threads. Some threads only read the object, others only write it. We can allow multiple readers, but only one writer.
 
-Using **semaphores** gives to constraints:
-- Writers can only proceed if there no readers or writers
+Using **semaphores** gives two constraints:
+- Writers can only proceed if there are no readers or writers
 - Readers can only proceed if there are no writers
 ```c
 int read_count = 0;

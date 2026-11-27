@@ -27,9 +27,9 @@ The slack $\xi_i$ relaxes the constraint, but we still pay for it since the obje
 | $\xi_i=1$        | Point is exactly on decision boundary ($w*x+b=0$)                             |
 | $\xi_i>1$        | Point is on the wrong side of the decision boundary – misclassified           |
 
-A point is a support vector in a soft-margin SVM if it's either exactly on the margin with $\xi_i = 0$ or it has any positive slack (e.g. any point with $\xi_i > 0$ is a support vector),
+A point is a support vector in a soft-margin SVM if it's either exactly on the margin with $\xi_i = 0$ or it has any positive slack (e.g. any point with $\xi_i > 0$ is a support vector).
 # Multiclass
-Similar to multiclass perceptron, where we have one weight vector per class with biasses, and prediction is $\hat{y} = \text{argmax}_j(w_j * x + b_j)$.
+Similar to multiclass perceptron, where we have one weight vector per class with biases, and prediction is $\hat{y} = \text{argmax}_j(w_j * x + b_j)$.
 
 For each training point, the score of the correct class must beat the score of every wrong class by at least $1-\xi_i$.
 

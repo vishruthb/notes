@@ -5,7 +5,7 @@ Three fundamental operations in the order of precedence (tightest first):
 - Concatenation: `ab` matches only "`ab`"
 - Alternation (`|`): choice between `a | b`, which matches "a" or "b"
 
-Precedence matters. `a | b*` means `a | (b*)`, either a single `a`, or zero or more `b`'s. If we want zer oor more of (a or b), we'd need `(a  | b)*`.
+Precedence matters. `a | b*` means `a | (b*)`, either a single `a`, or zero or more `b`'s. If we want zero or more of (a or b), we'd need `(a | b)*`.
 
 Some shorthands:
 - `a+` -> `a a*`

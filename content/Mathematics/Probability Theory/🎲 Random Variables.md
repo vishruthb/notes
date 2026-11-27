@@ -1,6 +1,5 @@
 # Expectation problem
 Assign a real value to each outcome in a probability experiment.
-
 # Theory:
 A random variable $X$ assigns a number to each outcome in the sample space $S$:
 

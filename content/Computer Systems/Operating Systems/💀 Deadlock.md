@@ -83,7 +83,7 @@ Used in systems like Unix because:
 Once a deadlock is detected, we have two options:
 - **Abort threads**
 	- Abort all deadlocked threads, threads would need to start over again
-	- Abort one thread at a time until the cycle is elimated, system needs to rerun detection after each abort
+	- Abort one thread at a time until the cycle is eliminated, system needs to rerun detection after each abort
 - **Preempt resources** => force their release
 	- Select thread and resource to preempt
 	- Roll back thread to previous state

@@ -1,4 +1,4 @@
-Hardware detects and report exceptional conditions.
+Hardware detects and reports exceptional conditions.
 - E.g. divide by zero, page faults
 
 When the hardware faults upon an exception, we must save the state (PC, registers, mode, etc.) so faulting process can be restarted. Each exception type has an associated number, and the CPU finds the exception handler for that number. We then switch to kernel mode and start executing the exception handler. OS returns to program when done, reversing the steps.

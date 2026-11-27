@@ -1,6 +1,5 @@
 # Partitioning problem
 Determine the number of ways to partition indistinguishable objects into distinguishable bins.
-
 # Theory:
 The number of ways to distribute $n$ indistinguishable objects into $k$ distinguishable bins is given by:
 

@@ -36,11 +36,9 @@ def dfs(grid, r, c, visit):
     visit.remove((r, c))
     return count
 ```
-
 # Runtime
 $$O(V+E)$$
 DFS visits each vertex and edge once, leading to a linear time complexity relative to the number of vertices $V$ and edges $E$. Space complexity is $O(V)$ due to the recursion stack and visited array.
-
 # Other notes
 ## Terms
 - **Pre/post numbers**: when nodes are entered/exited

@@ -3,11 +3,10 @@ A higher‑order function (HOF) takes functions as arguments or returns them. Al
 
 | HOF                         | Pattern                                             |
 | --------------------------- | --------------------------------------------------- |
-| [[🚿 Map|🚿 map]]                  | Apply a transformation to each element              |
-| [[🔍 Filter|🔍 filter]]               | Keep elements satisfying a predicate                |
-| [[📐 Foldr & Foldl|📐 foldr & foldl]]        | Reduce a list using an operator                     |
-| [[➡️ Function Combinators|➡️ Function combinators]] | Glue functions together (`.`) or swap args (`flip`) |
-
+| [[🚿 Map\|🚿 map]]                  | Apply a transformation to each element              |
+| [[🔍 Filter\|🔍 filter]]               | Keep elements satisfying a predicate                |
+| [[📐 Foldr & Foldl\|📐 foldr & foldl]]        | Reduce a list using an operator                     |
+| [[➡️ Function Combinators\|➡️ Function combinators]] | Glue functions together (`.`) or swap args (`flip`) |
 ### Example – refactoring with `map`
 ```haskell
 shout   = map toUpper

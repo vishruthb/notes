@@ -1,4 +1,4 @@
-The perceptron is the simplest algorithm for finding a linear classifier, and its usable when data is linearly separable.
+The perceptron is the simplest algorithm for finding a linear classifier, and it's usable when data is linearly separable.
 
 At a high level, the algorithm looks something like:
 1. Initialize $w=0$ and $b=0$
@@ -14,7 +14,7 @@ This theorem tells us how quickly the perceptron converges when the data is sepa
 
 Assuming there exists a unit vector $w^*$ with $||w^*||=1$ such that every training point satisfies $y^i(w*x^i + b) \geq \gamma$ for some $\gamma>0$, then **the number of mistakes that the perceptron makes is $\leq \frac{R^2}{\gamma^2}$**. Uniform scaling doesn't change this bound. Adding a single new point with a very large norm can increase $R$ without changing $\gamma$, which does increase the bound.
 # Multiclass
-Going beyond binary labels $\{-1, +1\}$, multiclass perceptrons deal with $k$ classes $\{1, 2, ..., k\}$. Instead of just one weight vector, we have one weight vector **per class** $w_1,...w_k$ and biases $b_1,...,b_k$. Each class $j$ has a score for a point $x$, calculated via $\text{score}_j(x) = w_j * x + b_j$ .
+Going beyond binary labels $\{-1, +1\}$, multiclass perceptrons deal with $k$ classes $\{1, 2, ..., k\}$. Instead of just one weight vector, we have one weight vector **per class** $w_1,...,w_k$ and biases $b_1,...,b_k$. Each class $j$ has a score for a point $x$, calculated via $\text{score}_j(x) = w_j * x + b_j$.
 
 To predict, we just pick the class with the highest score, formalized as:
 
@@ -25,7 +25,7 @@ When a point $(x, y)$ with true label $y$ is misclassified as $\hat{y}$, we boos
 - $b_y \leftarrow b_y + 1$
 
 and penalize the wrong prediction:
-- $w_\hat{y} \leftarrow w_\hat{y} - x$
-- $b_\hat{y} \leftarrow b_\hat{y} - 1$
+- $w_{\hat{y}} \leftarrow w_{\hat{y}} - x$
+- $b_{\hat{y}} \leftarrow b_{\hat{y}} - 1$
 
 while keeping all the other $k-2$ weight vectors unchanged.

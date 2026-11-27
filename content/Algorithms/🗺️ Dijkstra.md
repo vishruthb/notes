@@ -42,7 +42,7 @@ def dijkstra(graph, source):
 ## Runtime
 - **Priority queue operations**:
 	- `deletemin`: $O(\log V)$
-	- `decreasekey`: $(O(\log V)$
+	- `decreasekey`: $O(\log V)$
 - **Overall complexity**:
-	- Binary heap: $(O((V + E) \log V)$
+	- Binary heap: $O((V + E) \log V)$
 	- Array (naive): $O(V^2)$

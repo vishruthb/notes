@@ -98,7 +98,6 @@ The OS frees resources and terminates the process by:
 - Removes PCB from kernel data structures, delete
 
 Process does not need to clean itself up, instead the OS does it because it doesn't "trust" the process to do it itself.
-
 # `wait()`
 - Pauses the current process until any child process ends
 - `waitpid()` suspends until the specified child process ends
@@ -106,9 +105,9 @@ Process does not need to clean itself up, instead the OS does it because it does
 - Unix: every process must be collected by a parent after it finishes executing (and becomes a zombie process)
 - If a parent process exits before its child, the child becomes an orphan
 # Communication between processes
-- At process creation time, parents get once chance to pass information via `fork()`
+- At process creation time, parents get one chance to pass information via `fork()`
 - OS provides mechanisms for communication
 	- IPC: inter-process communication, typically expensive due to sys calls
-	- Message passing: explicit communication via `send()` and `recieve()` sys calls
+	- Message passing: explicit communication via `send()` and `receive()` sys calls
 	- Files: `read()` and `write()` sys calls
 	- Shared memory for multiple processes that read/write to the same physical portion of memory, sys calls to allocate the shared region (e.g. `shm_open()`)

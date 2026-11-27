@@ -37,8 +37,8 @@ This happens via events at the user level and through the dispatcher at the kern
 # Concurrency
 [[🚴‍♂️ Concurrency|🚴‍♂️ Concurrency]] allows for multiple tasks to be in progress at once.
 - Application benefits:
-	- Web servers -> handle multiple request simultaneously
-	- Multicore -> utilize multiple cores with one aplication
+	- Web servers -> handle multiple requests simultaneously
+	- Multicore -> utilize multiple cores with one application
 	- Overlapping I/O -> perform multiple I/O operations in parallel
 - Can use multiple processes by 1) creating several processes (e.g. via `fork()`) and 2) setting up a shared memory region between them
 - Inefficient due to space and time

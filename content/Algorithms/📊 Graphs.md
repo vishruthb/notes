@@ -26,9 +26,9 @@ class Graph:
             v.neighbors.add(u)
 
     def remove_edge(self, u_val, v_val):
-	    if u_val in self.nodes and v_val in self.nodes:
-	        self.nodes[u_val].neighbors.discard(self.nodes[v_val])
-	        self.nodes[v_val].neighbors.discard(self.nodes[u_val])
+        if u_val in self.nodes and v_val in self.nodes:
+            self.nodes[u_val].neighbors.discard(self.nodes[v_val])
+            self.nodes[v_val].neighbors.discard(self.nodes[u_val])
 
     def remove_node(self, val):
         if val in self.nodes:

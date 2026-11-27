@@ -6,7 +6,7 @@
 ```haskell
 filter _  []     = []
 filter p (x:xs)  = if p x
-		           then x : filter p xs   -- keep
+                   then x : filter p xs   -- keep
                    else     filter p xs  -- skip
 ```
 # Examples

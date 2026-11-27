@@ -35,7 +35,7 @@ Equations (same shape as reaching defs):
 - `OUT[S] = GEN[S] ∪ (IN[S] - KILL[S])`
 - `IN[S] = ∩_{p ∈ pred(S)} OUT[p]`
 
-We build duild def-use chains (from reaching defs), propagate constants forward, evaluate constant expressions at compile time, and repeat until nothing changes.
+We build def-use chains (from reaching defs), propagate constants forward, evaluate constant expressions at compile time, and repeat until nothing changes.
 # Liveness analysis
 This is just backward analysis that flows from successors to predecessors, and the meet operator is union.
 

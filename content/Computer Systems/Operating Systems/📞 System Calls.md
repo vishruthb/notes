@@ -6,7 +6,7 @@ CPU's provide a system call instruction that:
 - Saves caller state (PC, registers, mode) to be restored later
 - Returning from the system call will restore the state
 
-Needs hardware support to restore the saved state, reseting the mode, and finally resuming execution.
+Needs hardware support to restore the saved state, resetting the mode, and finally resuming execution.
 # Categories
 - Process management
 - Memory management
