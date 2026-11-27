@@ -1,7 +1,7 @@
 ---
 title: Welcome
 ---
-I'm Vishruth, a computer science student at UC San Diego. This is a work-in-progress collection of notes that I put together from my classes, readings, and whatever else I get curious about. It's a garden I tend so that I have something to look back on and refer to, and hopefully it helps others learn too.
+I'm Vishruth, a computer science student at UC San Diego. This is a (work in progress) collection of my notes as I put them together from various sources from classes and interests. In turn, this "garden" of notes becomes something I can look back on and refer to, and hopefully enables others to learn from them too.
 
 Some things I've written about:
 - [[🗺️ Dijkstra]]
