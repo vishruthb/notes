@@ -15,8 +15,8 @@ const links = [
 ]
 
 /**
- * The footer under every page: the credit on the left, and on the right the same
- * links (and copy-email button) as vishruthb.github.io.
+ * The footer under every page: on the left the same links (and copy-email button)
+ * as vishruthb.github.io, and the credit on the right.
  */
 const SiteFooter: QuartzComponent = ({ fileData, displayClass }: QuartzComponentProps) => {
   // the "not found" page stays bare
@@ -24,13 +24,6 @@ const SiteFooter: QuartzComponent = ({ fileData, displayClass }: QuartzComponent
 
   return (
     <footer class={classNames(displayClass, "site-footer")}>
-      <p>
-        Content by{" "}
-        <a href="https://vishruthb.github.io/" target="_blank" rel="noopener">
-          Vishruth Bharath
-        </a>
-        .
-      </p>
       <nav class="site-footer-links" aria-label="site links">
         {links.map(({ label, href }) => (
           <a class="site-footer-link" href={href} target="_blank" rel="noopener noreferrer">
@@ -49,6 +42,13 @@ const SiteFooter: QuartzComponent = ({ fileData, displayClass }: QuartzComponent
           email
         </button>
       </nav>
+      <p>
+        Content by{" "}
+        <a href="https://vishruthb.github.io/" target="_blank" rel="noopener">
+          Vishruth Bharath
+        </a>
+        .
+      </p>
     </footer>
   )
 }
