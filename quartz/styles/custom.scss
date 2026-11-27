@@ -1410,8 +1410,11 @@ article img[src*="notes-landing"] {
   min-height: 100vh;
 }
 
-.page-end-painting {
+.page > .page-end-painting {
   display: block;
+  // it ends flush with the bottom of the page, square to the window's edges
+  margin: 0;
+  border-radius: 0;
   width: 100%;
   height: clamp(190px, 30vw, 460px);
   object-fit: cover;

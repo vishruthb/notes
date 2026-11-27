@@ -49,7 +49,7 @@ function setup(button: HTMLButtonElement) {
   const status = document.createElement("span")
   status.setAttribute("role", "status")
   status.style.cssText =
-    "position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;"
+    "position:absolute;top:0;left:0;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;"
   document.body.appendChild(status)
 
   // Each letter flickers through random glyphs, then locks into the target,
