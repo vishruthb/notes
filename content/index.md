@@ -1,5 +1,5 @@
 ---
-title: Notes on various topics
+title: Welcome
 ---
 I'm Vishruth, a CS student at UC San Diego. This is my growing collection of notes primarily revolving around my interests. Current state is very unfinished as I work on compiling my notes into digestible one-pagers for myself to look back on.
 
