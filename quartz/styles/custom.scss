@@ -1017,7 +1017,7 @@ footer {
     text-underline-offset: 3px;
   }
 
-  // github / linkedin / x / email: the same rules as the links on vishruthb.github.io
+  // x / linkedin / github / email: the same rules as the links on vishruthb.github.io
   > .site-footer-links {
     --nav-gap: 0.3rem;
 
@@ -1060,7 +1060,7 @@ footer {
       &:hover,
       &:focus-visible,
       &:active {
-        color: #111111;
+        color: #747474;
         opacity: 1;
       }
     }
@@ -1393,4 +1393,13 @@ body[data-slug="404"] .center > article {
   > p {
     margin: 0 0 16px;
   }
+}
+
+// the painting at the top of the welcome page
+article img[src*="notes-landing"] {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0.25rem 0 1.25rem;
+  border-radius: 8px;
 }

@@ -9,9 +9,9 @@ import script from "./scripts/copyEmail.inline"
 
 const email = "vishruth@ucsd.edu"
 const links = [
-  { label: "github", href: "https://github.com/vishruthb" },
-  { label: "linkedin", href: "https://linkedin.com/in/vishruthb" },
   { label: "x", href: "https://x.com/vishruthbh" },
+  { label: "linkedin", href: "https://linkedin.com/in/vishruthb" },
+  { label: "github", href: "https://github.com/vishruthb" },
 ]
 
 /**
