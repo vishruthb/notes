@@ -2,21 +2,21 @@
 
   <!-- three see-through faces: left, top, right -->
   <polygon points="5.6,11.34 26.6,25.01 26.6,61.2 5.6,47.53"
-           fill="#06A77D" fill-opacity="0.1"/>
+           fill="#3772FF" fill-opacity="0.1"/>
   <polygon points="5.6,11.34 39.2,2.8 60.2,16.47 26.6,25.01"
-           fill="#06A77D" fill-opacity="0.18"/>
+           fill="#3772FF" fill-opacity="0.18"/>
   <polygon points="26.6,25.01 60.2,16.47 60.2,52.66 26.6,61.2"
-           fill="#06A77D" fill-opacity="0.28"/>
+           fill="#3772FF" fill-opacity="0.28"/>
 
   <!-- three back edges, seen through the cube: thinner and faint -->
   <path d="M5.6 47.53 L39.2 38.99 M39.2 38.99 L60.2 52.66 M39.2 38.99 L39.2 2.8"
-        fill="none" stroke="#06A77D" stroke-opacity="0.45"
+        fill="none" stroke="#3772FF" stroke-opacity="0.45"
         stroke-width="3.05" stroke-linecap="round"/>
 
-  <!-- nine front edges: solid accent green -->
+  <!-- nine front edges: solid accent blue -->
   <path d="M5.6 47.53 L26.6 61.2 M5.6 47.53 L5.6 11.34 M26.6 61.2 L26.6 25.01
            M26.6 61.2 L60.2 52.66 M5.6 11.34 L26.6 25.01 M5.6 11.34 L39.2 2.8
            M26.6 25.01 L60.2 16.47 M60.2 52.66 L60.2 16.47 M39.2 2.8 L60.2 16.47"
-        fill="none" stroke="#06A77D" stroke-width="4.95"
+        fill="none" stroke="#3772FF" stroke-width="4.95"
         stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

@@ -150,6 +150,9 @@ document.addEventListener("nav", async () => {
   const open = (note: Note) =>
     window.spaNavigate(new URL(toRoot + (note.id === "/" ? "" : note.id), window.location.href))
 
+  // how to light up each drawn note, so links elsewhere on the page can do it too
+  const focusOf = new Map<string, (on: boolean) => void>()
+
   const addNode = (note: Note, at: Point, lit: SVGPathElement[], kind: string, radius: number) => {
     const node = el("g", {
       class: `note-graph-node ${kind}`,
@@ -168,6 +171,7 @@ document.addEventListener("nav", async () => {
       node.classList.toggle("is-active", on)
       lit.forEach((edge) => edge.classList.toggle("is-active", on))
     }
+    focusOf.set(note.id, focus)
     node.addEventListener("mouseenter", () => focus(true))
     node.addEventListener("mouseleave", () => focus(false))
     node.addEventListener("focus", () => focus(true))
@@ -189,6 +193,36 @@ document.addEventListener("nav", async () => {
     addNode(note, point, [twig, nearEdges[parent][0]], "far", 2.4)
   }
   near.forEach((note, i) => addNode(note, nearPoints[i], nearEdges[i], "near", 3.5))
+
+  // Pointing at a link in the note, or in the backlinks, lights the same connection here.
+  const rootPath = new URL(toRoot, window.location.href).pathname
+  const links = document.querySelectorAll<HTMLAnchorElement>(
+    ".center article a.internal, .backlinks a.internal",
+  )
+  for (const link of links) {
+    const url = new URL(link.href)
+    if (url.origin !== window.location.origin || !url.pathname.startsWith(rootPath)) continue
+    let id: string
+    try {
+      id = decodeURIComponent(url.pathname.slice(rootPath.length)) || "/"
+    } catch {
+      continue
+    }
+    const focus = focusOf.get(id)
+    if (!focus) continue
+    const on = () => focus(true)
+    const off = () => focus(false)
+    link.addEventListener("mouseenter", on)
+    link.addEventListener("mouseleave", off)
+    link.addEventListener("focus", on)
+    link.addEventListener("blur", off)
+    window.addCleanup(() => {
+      link.removeEventListener("mouseenter", on)
+      link.removeEventListener("mouseleave", off)
+      link.removeEventListener("focus", on)
+      link.removeEventListener("blur", off)
+    })
+  }
 
   svg.append(edges, dots, el("circle", { class: "self", cx: CENTER, cy: CENTER, r: 5 }))
 

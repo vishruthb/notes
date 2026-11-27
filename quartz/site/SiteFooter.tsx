@@ -12,8 +12,7 @@ const SiteFooter: QuartzComponent = ({ displayClass }: QuartzComponentProps) => 
       Content by{" "}
       <a href="https://vishruthb.github.io/" target="_blank" rel="noopener">
         Vishruth Bharath
-      </a>{" "}
-      © {new Date().getFullYear()}
+      </a>
     </p>
   </footer>
 )

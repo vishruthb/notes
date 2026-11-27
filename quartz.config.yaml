@@ -27,20 +27,20 @@ configuration:
         gray: "#a2a2a2"
         darkgray: "#767676"
         dark: "#2c2b31"
-        secondary: "#06a77d"
-        tertiary: "#048a67"
-        highlight: rgba(6, 167, 125, 0.08)
-        textHighlight: rgba(6, 167, 125, 0.18)
+        secondary: "#3772ff"
+        tertiary: "#1f52d6"
+        highlight: rgba(55, 114, 255, 0.08)
+        textHighlight: rgba(55, 114, 255, 0.18)
       darkMode:
         light: "#161618"
         lightgray: "#2b2b2f"
         gray: "#6b6b70"
         darkgray: "#a2a2a8"
         dark: "#ececed"
-        secondary: "#2fc79d"
-        tertiary: "#5ddbb6"
-        highlight: rgba(6, 167, 125, 0.15)
-        textHighlight: rgba(6, 167, 125, 0.3)
+        secondary: "#6b96ff"
+        tertiary: "#8fb0ff"
+        highlight: rgba(55, 114, 255, 0.15)
+        textHighlight: rgba(55, 114, 255, 0.3)
   links:
     markdownLinkResolution: shortest
   contentIndex:
