@@ -60,6 +60,7 @@ $sidebarWidth: 224px;
 $contentWidth: 800px;
 $contentPadding: 32px;
 $topSpace: 128px;
+$menuEase: cubic-bezier(0.2, 0.8, 0.2, 1);
 
 :root {
   --headerFont: "ABC Otto", "Times New Roman", Times, serif;
@@ -304,12 +305,70 @@ b {
 
   button.mobile-explorer {
     color: var(--dark);
+
+    // the three bars fold into a cross while the menu is open
+    line {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition:
+        transform 0.28s $menuEase,
+        opacity 0.16s ease;
+    }
+  }
+
+  // Keyed on aria-expanded rather than on the missing .collapsed class: the explorer only
+  // gets .collapsed once its script has run, and the page must not load looking open.
+  > button.mobile-explorer[aria-expanded="true"] {
+    line:nth-child(1) {
+      opacity: 0;
+    }
+
+    line:nth-child(2) {
+      transform: translateY(6px) rotate(45deg);
+    }
+
+    line:nth-child(3) {
+      transform: translateY(-6px) rotate(-45deg);
+    }
   }
 
   @media all and ($mobile) {
-    // full-screen menu lines up with the page margins
+    // Full-screen menu, lined up with the page margins. It fades in over the page and its
+    // list settles into place, rather than the whole sheet sliding in from off screen.
     .explorer-content {
       padding: 4rem 24px 2rem;
+      transform: none;
+      opacity: 0;
+      pointer-events: none;
+      transition:
+        opacity 0.2s ease,
+        visibility 0s linear 0.2s;
+
+      > .explorer-ul {
+        transform: translateY(-10px);
+        transition: transform 0.2s ease;
+      }
+    }
+
+    &:has(> .mobile-explorer[aria-expanded="true"]) > .explorer-content {
+      opacity: 1;
+      pointer-events: auto;
+      transition:
+        opacity 0.24s ease,
+        visibility 0s;
+
+      > .explorer-ul {
+        transform: none;
+        transition: transform 0.36s $menuEase;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .explorer-content,
+      .explorer-content > .explorer-ul,
+      button.mobile-explorer line {
+        transition: none;
+      }
     }
 
     // until the explorer script has run the menu is neither built nor marked closed:
@@ -527,8 +586,9 @@ b {
 
   @media all and ($mobile) {
     order: 2;
+    align-self: center;
     margin-top: 0;
-    padding: 2px;
+    padding: 0;
     color: var(--dark);
 
     > .md-toggle-tip {
