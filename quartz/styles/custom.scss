@@ -212,6 +212,14 @@ b {
         1;
     }
 
+    // the content column keeps its place on pages without a left sidebar (the 404 page)
+    @media all and not ($mobile) {
+      & > .center {
+        grid-column: 2;
+        grid-row: 1;
+      }
+    }
+
     // the footer row takes whatever height is left, so the column rules reach the bottom
     @media all and ($desktop) {
       grid-template-rows: auto auto 1fr;
@@ -919,23 +927,48 @@ article > .markdown-preview-view > :first-child :is(h1, h2, h3) {
 }
 
 footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 24px;
+  padding-top: 20px;
   opacity: 1;
   font-size: 13px;
   line-height: 1.5;
   color: var(--gray);
 
   > p {
-    margin: 20px 0 0;
+    margin: 0;
   }
 
   a {
     color: inherit;
-    text-decoration: underline;
-    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
-    text-underline-offset: 3px;
+    transition: color 0.15s ease;
 
     &:hover {
       color: var(--dark);
+    }
+  }
+
+  > p a {
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+    text-underline-offset: 3px;
+  }
+
+  // GITHUB / LINKEDIN / X / EMAIL, set in the mono face
+  > .site-footer-links {
+    font-family: var(--codeFont);
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+
+    a + a::before {
+      content: "/";
+      margin: 0 0.6em;
+      color: var(--gray);
+      opacity: 0.6;
     }
   }
 }
@@ -1226,5 +1259,27 @@ footer {
 
   > .popover-inner {
     transform: none;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Not found: just the message, where a note's title would be
+// ---------------------------------------------------------------------------
+body[data-slug="404"] .center > article {
+  margin-top: $topSpace;
+
+  @media all and ($mobile) {
+    margin-top: 48px;
+  }
+
+  > h1 {
+    margin: 0 0 8px;
+    font-size: 26px;
+    line-height: 1.3;
+    letter-spacing: -0.03em;
+  }
+
+  > p {
+    margin: 0 0 16px;
   }
 }
