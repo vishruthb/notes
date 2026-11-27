@@ -1403,3 +1403,19 @@ article img[src*="notes-landing"] {
   margin: 0.25rem 0 1.25rem;
   border-radius: 8px;
 }
+
+// The painting that closes a page. It runs the full width of the window and sits
+// below everything else, sidebar included, so it is only reached by scrolling on.
+.page > #quartz-body {
+  min-height: 100vh;
+}
+
+.page-end-painting {
+  display: block;
+  width: 100%;
+  height: clamp(190px, 30vw, 460px);
+  object-fit: cover;
+  object-position: center 58%;
+  // the top edge melts into the page instead of starting on a hard line
+  mask-image: linear-gradient(to bottom, transparent, #000 38%);
+}
