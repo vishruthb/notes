@@ -7,10 +7,10 @@ Bottom-up
 ```python
 def fib_dp(n):
     if n <= 1:
-        return 1
+        return n
     # Initialize a table to store Fibonacci values
     fib = [0] * (n + 1)
-    fib[0], fib[1] = 1, 1
+    fib[0], fib[1] = 0, 1
 
     # Fill the table iteratively
     for i in range(2, n + 1):
@@ -23,7 +23,7 @@ Cached recursion
 ```python
 def fib_dp_memo(n, memo={}):
     if n <= 1:
-        return 1
+        return n
     if n not in memo:
         # Store the result in memo for reuse
         memo[n] = fib_dp_memo(n - 1, memo) + fib_dp_memo(n - 2, memo)
@@ -33,4 +33,4 @@ def fib_dp_memo(n, memo={}):
 | Approach    | Time   | Space  |
 | ----------- | ------ | ------ |
 | Tabulation  | $O(n)$ | $O(n)$ |
-| Memoization | $O(n)$ | $O(1)$ |
+| Memoization | $O(n)$ | $O(n)$ |

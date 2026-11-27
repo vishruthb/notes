@@ -1,8 +1,8 @@
 IR assumes unlimited virtual registers, while real machines only have some $k$ amount of physical registers. We need to map virtual -> physical. If two variables are "live"/in use at the same time, they cannot share a register.
 # Liveness analysis
-We work backwards through the code. A variable is live at a point if its current value might be used variable before being overwritten. At each instruction, we compute the set of live variables.
+We work backwards through the code. A variable is live at a point if its current value might be used before being overwritten. At each instruction, we compute the set of live variables.
 
-Example: just before an instruction `x = a + b`, `a` and `b` become live because they are being used. `x` stop being alive above this point, as it is being defined here, and its old value is dead.
+Example: just before an instruction `x = a + b`, `a` and `b` become live because they are being used. `x` stops being live above this point, as it is being defined here, and its old value is dead.
 # Interference graphs
 Here, nodes = variables. We draw an edge between two variables if they are live at the same time at any point. If two variables interfere, then they can't share a register.
 # Chaitin's algorithm

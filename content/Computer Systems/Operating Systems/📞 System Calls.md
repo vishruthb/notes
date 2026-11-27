@@ -1,6 +1,6 @@
 For a user application to do something "privileged", must call an OS procedure like system calls, the OS's API.
 
-CPU's provide a system call instruction that:
+CPUs provide a system call instruction that:
 - Causes an exception, which directs to a kernel handler
 - Passes parameter defining which system routine to call (sys call)
 - Saves caller state (PC, registers, mode) to be restored later

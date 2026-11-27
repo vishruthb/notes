@@ -36,7 +36,7 @@ graph LR
 >[!important]
 >If the graph has a cycle, then a deadlock may exist. If no cycles, no deadlock.
 
-Example: thread 1 holds lock 1, thread 2 holds lock 2, each requests the others' lock
+Example: thread 1 holds lock 1, thread 2 holds lock 2, each requests the other's lock
 ```mermaid
 graph LR
   T1(T1) --> L2[L2]
@@ -68,7 +68,7 @@ Used in systems like Unix because:
 - Easier to just restart the affected processes if needed.
 # Avoidance
 - Specify in advance what resources will be needed by threads
-- System only grants resources requests if it knows that the process can obtain all resources it needs in future requests
+- System only grants resource requests if it knows that the process can obtain all resources it needs in future requests
 - Avoids circular dependencies
 - Banker's algorithm
 	- Only allocates resources if there is some scheduling order in which every thread can complete – the resulting state is safe

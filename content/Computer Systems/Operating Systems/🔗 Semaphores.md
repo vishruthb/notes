@@ -48,6 +48,7 @@ Each semaphore is associated with a queue of waiting threads.
 `wait()`:
 - If a semaphore is open (positive), thread continues
 - If a semaphore is closed (non-positive), thread blocks on queue
+
 `signal()` opens the semaphore:
 - If a thread is waiting on the queue, the thread is unblocked
 - If no threads are waiting on the queue, the signal is remembered for the next thread

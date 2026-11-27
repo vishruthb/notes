@@ -10,7 +10,7 @@ $$
 The expected value (mean) of a random variable is:
 
 $$
-E[X] = \sum_{x \in S} x \cdot P(x)
+E[X] = \sum_{s \in S} X(s) \cdot P(s)
 $$
 
-where $P(x)$ is the probability of outcome $x$.
+where $P(s)$ is the probability of outcome $s$.

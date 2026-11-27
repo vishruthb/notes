@@ -20,15 +20,17 @@ For the input `1 + 2 + 0`:
 We know that `val` is synthesized as it only depends on children's values. Knowing that, we can then build a parse tree and annotate every node with its `val`, giving us:
 
 ```
-        Expr          val = 3
-       / | \
-    Expr  +  Term     val = 0
-    / | \          |
- Expr + Term   0
-  |           |
-Term       2     val = 2
-  |
-  1       val = 1
+Expr                    val = 3
+|-- Expr                val = 3
+|   |-- Expr            val = 1
+|   |   `-- Term        val = 1
+|   |       `-- 1
+|   |-- +
+|   `-- Term            val = 2
+|       `-- 2
+|-- +
+`-- Term                val = 0
+    `-- 0
 ```
 
 A valid evaluation order for this tree would look like:

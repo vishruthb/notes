@@ -1,6 +1,6 @@
 A sequential execution stream within a process (PC, SP, registers)
 - Each thread is bound to a single process, but a process can have multiple threads
-- Threads are the basic **unit of scheduling**, processors serve as the **containers** in which threads execute
+- Threads are the basic **unit of scheduling**, processes serve as the **containers** in which threads execute
 # Address space
 |               |                                                          |                                                 |
 | ------------- | -------------------------------------------------------- | ----------------------------------------------- |
@@ -19,9 +19,9 @@ Each PCB contains two kinds of information:
 	- PC, registers
 	- Execution stack
 # TCBs and hardware state
-While a thread is running, its hardware state (PC, SP, regs, are in the CPU), where hardware registers contain the current values.
+While a thread is running, its hardware state (PC, SP, regs) is in the CPU, where hardware registers contain the current values.
 - OS stops running a thread => saves the registers into the thread's TCB
-- OS resumes running a thread => loads the registers from the values store that thread's TCB
+- OS resumes running a thread => loads the registers from the values stored in that thread's TCB
 
 **Context switch** is the process of changing the CPU hardware state from one thread to another, as often as every millisecond.
 # Thread queues
@@ -33,9 +33,10 @@ Each TCB is queued on a state queue according to its current state. When a threa
 # Thread scheduling
 ## Non-preemptive scheduling
 - Threads voluntarily give up the CPU with `yield()`
+
 `yield()`:
 - Gives up the CPU to another thread, **context switching** to the other thread
-- Returns another thread called yield
+- Returns when another thread calls yield
 ### Thread context switch
 All done in assembly.
 - Saves context of the currently running thread, pushing all machine state onto its stack or TCB
@@ -57,6 +58,7 @@ All done in assembly.
 Aka. OS-managed threads
 - Windows: threads
 - POSIX threads: pthreads
+
 OS manages threads and processes:
 - All thread operations are implemented in the kernel
 - OS schedules all the threads in the system

@@ -33,6 +33,6 @@ Similar to multiclass perceptron, where we have one weight vector per class with
 
 For each training point, the score of the correct class must beat the score of every wrong class by at least $1-\xi_i$.
 
-Per training point, there are $k-1$ constraints per training point, one for each class that isn't the true label. The total main constraints are $n(k-1)$, plus $n$ nonnegativity constraints $\xi_i \geq 0$.
+Per training point, there are $k-1$ constraints, one for each class that isn't the true label. The total main constraints are $n(k-1)$, plus $n$ nonnegativity constraints $\xi_i \geq 0$.
 
 $k*d$ weight components + $k$ biases + $n$ slack variables.

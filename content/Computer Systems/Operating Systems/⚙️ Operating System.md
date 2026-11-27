@@ -21,7 +21,7 @@ OS uses:
 - [[🧠 Memory Protections|🧠 Memory protections]]
 To protect itself from applications and protect applications from each other, while still performing special tasks like managing resources
 # Interactions
-OS is essentially a giant interrupt handler, so once the system is booted up, all entries to the kernel occurs due to [[🎡 Events|🎡 events]] such as:
+OS is essentially a giant interrupt handler, so once the system is booted up, all entries to the kernel occur due to [[🎡 Events|🎡 events]] such as:
 - [[💥 Faults|💥 Faults]]
 - [[📞 System Calls|📞 System calls]]
 - Timer and I/O [[🛑 Interrupts|🛑 interrupts]]
@@ -45,7 +45,7 @@ This happens via events at the user level and through the dispatcher at the kern
 	- Space: PCBs, memory-management state (page tables)
 	- Time: create data structures, fork and copy address space
 - Cooperating processes share same code and data (address space) and resources (file, sockets, etc.), but have their own execution state (PC, SP, registers)
-- [[💀 Deadlock|💀 Deadlock]]s happens when two or more threads each hold one resource and wait indefinitely for the other's.
+- [[💀 Deadlock|💀 Deadlock]]s happen when two or more threads each hold one resource and wait indefinitely for the other's.
 # Synchronization primitives
 Locks are useful for implementing critical sections, but have limited semantics as they just provide mutual exclusion, which doesn't solve all synchronization problems. Ideally, we'd like to be able to wait for shared resources to become available, allow multiple threads to generate different resources, and use certain conditions to decide when to enter a critical section.
 - [[🔗 Semaphores|🔗 Semaphores]] allow us to enforce critical sections via mutual exclusion while enabling coordination between threads via scheduling, helping us solve problems like producer-consumer and reader-writer

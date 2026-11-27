@@ -10,7 +10,7 @@ Theory explores the mathematical ideas that let us define, reason about, and reu
     - [[🔀 Sum Types|🔀 Sum types]] cover “either/or” data, tagged unions, exhaustive case analysis.
     - [[🌳 Recursive Types|🌳 Recursive types]] cover lists, trees, and structural induction.
     - [[🌀 Polymorphic Data|🌀 Polymorphic data]] covers type constructors & parametric data (e.g. `List a`, `Tree a`).
-- [[🔧 Higher‑Order Functions|🔧 Higher‑order functions]] bottles common iteration patterns.
+- [[🔧 Higher‑Order Functions|🔧 Higher‑order functions]] bottle common iteration patterns.
 	- [[🚿 Map|🚿 map]] applies a transformation to every element.
 	- [[🔍 Filter|🔍 filter]] selects elements that satisfy a predicate.
 	- [[📐 Foldr & Foldl|📐 foldr & foldl]] reduce a list right‑ or left‑associatively (sums, cats, reversals).

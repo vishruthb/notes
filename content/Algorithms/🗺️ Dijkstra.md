@@ -1,7 +1,7 @@
 # Shortest path problem
 Find the shortest path from a source node to all other nodes in a graph with non-negative edge weights.
 # Theory
-Use a priority queue to efficiently extract the node with the smallest tentative distance and updates the distances of its neighbors if a shorter path is found.
+Use a priority queue to efficiently extract the node with the smallest tentative distance and update the distances of its neighbors if a shorter path is found.
 ## Key operations:
 - **`deletemin(H)`**: retrieves the vertex with the smallest distance from the priority queue.
 - **`decreasekey(H, u)`**: updates a vertex's distance in the queue if a shorter path is found.

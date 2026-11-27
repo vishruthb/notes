@@ -5,6 +5,7 @@ When the hardware faults upon an exception, we must save the state (PC, register
 # Recovery
 Some faults are handled by **fixing the exceptional condition directly**, such as:
 - A page fault causing the OS to bring the missing pages into memory => fault handler returns to program, re-executing the instruction that caused page fault
+
 Also handled by **notifying the process**:
 - Applications can register a fault handler within the OS
 - OS fault handler will return to the user-mode handler
@@ -12,6 +13,7 @@ Also handled by **notifying the process**:
 OS might handle unrecoverable faults by killing the user process.
 - Program fault with no registered handler
 - Halt process, write process state to a file, destroy process
+
 Faults in kernel:
 - Dereference null, divide by zero, undefined instruction
 - These faults considered fatal, OS crashes

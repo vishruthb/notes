@@ -35,8 +35,8 @@ class Stack:
 
 	def push(self, value):
 		node = Node(value)
-		node.next = self.head
-		self.head = node
+		node.next = self.head.next
+		self.head.next = node
 		self.size += 1
 
 	def pop(self):

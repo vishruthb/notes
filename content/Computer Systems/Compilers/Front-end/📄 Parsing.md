@@ -6,10 +6,10 @@ A CFG has terminals which include actual tokens like $x$, $y$, $+$, nonterminals
 
 The symbol $\epsilon$ means empty. In practice, a production rule like $B \rightarrow \epsilon$ means that $B$ can produce nothing.
 ### 1. Compute first sets
-$\text{FIRST}(X)$ is just telling us what terminals can x start with.
-- If $X$ is a terminal, first(x) = {x}
-- If $X \rightarrow \epsilon$ is a production, we add $\epsilon$ to first(x)
-- If $X \rightarrow Y_{1} Y_{2} Y_{3} ...$, we add $\text{FIRST}(Y_{1})$ minus $\epsilon$. If $\epsilon \in\text{FIRST}(Y_1)$, we also $\text{FIRST}(Y_{2})$ minus $\epsilon$, and so on. If all of them can be $\epsilon$, then we add $\epsilon$.
+$\text{FIRST}(X)$ is just telling us what terminals can $X$ start with.
+- If $X$ is a terminal, first(X) = {X}
+- If $X \rightarrow \epsilon$ is a production, we add $\epsilon$ to first(X)
+- If $X \rightarrow Y_{1} Y_{2} Y_{3} ...$, we add $\text{FIRST}(Y_{1})$ minus $\epsilon$. If $\epsilon \in\text{FIRST}(Y_1)$, we also add $\text{FIRST}(Y_{2})$ minus $\epsilon$, and so on. If all of them can be $\epsilon$, then we add $\epsilon$.
 
 **Example:**
 ```
@@ -21,35 +21,35 @@ $\text{FIRST}(X)$ is just telling us what terminals can x start with.
 6: D → ε
 ```
 
-We want to find first(s). We start with s -> a z, so we look at first(a), which is a -> b d. We then look at first(b), which gives b -> x, which gives {x}. We also have b -> e, which gives {e} as well. Following the same process for d, we have {y, e}. Since both b and d can be e, then a can as well. That means that first(a) = {x, y, e}. However, s has z as well in s -> a z, so we conclude that first(s) = {x, y, z}.
+We want to find first(S). We start with S -> A z, so we look at first(A), which is A -> B D. We then look at first(B), which gives B -> x, which gives {x}. We also have B -> ε, which gives {ε} as well. Following the same process for D, we have {y, ε}. Since both B and D can be ε, then A can as well. That means that first(A) = {x, y, ε}. However, S has z as well in S -> A z, so we conclude that first(S) = {x, y, z}.
 ### 2. Compute follow sets
-follow(x) sets tell us what terminals can appear immediately after x in any derivation.
+follow(X) sets tell us what terminals can appear immediately after X in any derivation.
 - Add EOF or \$ to follow(start symbol)
-- If there's a production a -> a b b, add first(b) minus e to follow(b)
-- If there's a production a -> a b or a -> a b b where e $\in$ first(b), we add follow(a) to follow(b)
+- If there's a production A -> α B β, add first(β) minus ε to follow(B)
+- If there's a production A -> α B, or A -> α B β where ε $\in$ first(β), we add follow(A) to follow(B)
 
-From the above example, we can start with follow(s) = {EOF}, as it's the start symbol. We then go to s -> a z. follow(a) gets first(z) = {z}, so follow(a) = {z}. Next is a -> b d, follow(b) gets first(d), giving us follow(b) = {y}. Since d can be e, follow(b) also gets follow(a) = {z}, so follow(b) = {y, z}. Lastly, in a -> b d, follow(d) gets follow(a) = {z}, so follow(d) = {z}.
+From the above example, we can start with follow(S) = {EOF}, as it's the start symbol. We then go to S -> A z. follow(A) gets first(z) = {z}, so follow(A) = {z}. Next is A -> B D, follow(B) gets first(D), giving us follow(B) = {y}. Since D can be ε, follow(B) also gets follow(A) = {z}, so follow(B) = {y, z}. Lastly, in A -> B D, follow(D) gets follow(A) = {z}, so follow(D) = {z}.
 ### 3. Compute first+ sets per production rule
 This is what actually goes in the table.
-- If e $\notin$ first(rhs), first+(a -> a) = first(a)
-- If e $\in$ first(rhs), first+(a -> a) = first(a) $\cup$ follow(a)
+- If ε $\notin$ first(α), first+(A -> α) = first(α)
+- If ε $\in$ first(α), first+(A -> α) = first(α) $\cup$ follow(A)
 
-If the right hand side can vanish entirely, then we'd choose this rule when we see anything that could follow a. Following the same example:
-- Rule 1: s -> a z. first(az) = {x, y, z}. No e. first+ = {x, y, z}.
-- Rule 2: a -> b d. first(bd) = {x, y, e}. Since e is present, first+ = {x, y} $\cup$ follow(a) = {x, y, z}
-- Rule 3: b -> x, so first+ = {x}
-- Rule 4: b -> e, since e is present, first+ = follow(b) = {y, z}.
-- Rule 5: d -> y, so first+ = {y}
-- Rule 6: d -> e, since e is present, first+ = follow(d) = {z}.
+If the right hand side can vanish entirely, then we'd choose this rule when we see anything that could follow A. Following the same example:
+- Rule 1: S -> A z. first(A z) = {x, y, z}. No ε. first+ = {x, y, z}.
+- Rule 2: A -> B D. first(B D) = {x, y, ε}. Since ε is present, first+ = {x, y} $\cup$ follow(A) = {x, y, z}
+- Rule 3: B -> x, so first+ = {x}
+- Rule 4: B -> ε, since ε is present, first+ = follow(B) = {y, z}.
+- Rule 5: D -> y, so first+ = {y}
+- Rule 6: D -> ε, since ε is present, first+ = follow(D) = {z}.
 
-Now, all we need to do is just fill in the LL(1) table. For each rule a -> a, we put that rule number in the table[a, t] for every terminal t in first+(a -> a).
+Now, all we need to do is just fill in the LL(1) table. For each rule A -> α, we put that rule number in the table[A, t] for every terminal t in first+(A -> α).
 
 |     | x   | y   | z   | EOF |
 | --- | --- | --- | --- | --- |
-| s   | 1   | 1   | 1   | err |
-| a   | 2   | 2   | 2   | err |
-| b   | 3   | 4   | 4   | err |
-| d   | err | 5   | 6   | err |
+| S   | 1   | 1   | 1   | err |
+| A   | 2   | 2   | 2   | err |
+| B   | 3   | 4   | 4   | err |
+| D   | err | 5   | 6   | err |
 
 > [!important]
 > A grammar is LL(1) iff no cell in this table has more than one rule. If two rules for the same nonterminal have overlapping first+ sets, we have a conflict and the grammar is not LL(1).
