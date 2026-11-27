@@ -957,18 +957,69 @@ footer {
     text-underline-offset: 3px;
   }
 
-  // GITHUB / LINKEDIN / X / EMAIL, set in the mono face
+  // github / linkedin / x / email: the same rules as the links on vishruthb.github.io
   > .site-footer-links {
-    font-family: var(--codeFont);
-    font-size: 12px;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
+    --nav-gap: 0.3rem;
 
-    a + a::before {
-      content: "/";
-      margin: 0 0.6em;
-      color: var(--gray);
-      opacity: 0.6;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem var(--nav-gap);
+
+    > .site-footer-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-start;
+      appearance: none;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: none;
+      font-family: var(--codeFont);
+      font-size: 0.835rem;
+      line-height: inherit;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: #6a6a6a;
+      opacity: 0.7;
+      cursor: pointer;
+      transition:
+        color 0.18s ease,
+        opacity 0.18s ease;
+
+      &:not(:last-child)::after {
+        content: "/";
+        margin-left: var(--nav-gap);
+        color: #999999;
+        text-transform: none;
+        pointer-events: none;
+        user-select: none;
+      }
+
+      &:hover,
+      &:focus-visible,
+      &:active {
+        color: #111111;
+        opacity: 1;
+      }
+    }
+
+    > .email-copy {
+      // room for "copied", so the row does not shift when the label changes
+      min-width: calc(6ch + 0.15em);
+      transition:
+        color 0.25s ease,
+        opacity 0.25s ease;
+
+      &.is-copied {
+        color: var(--secondary);
+        opacity: 1;
+      }
+
+      .scramble-glyph {
+        opacity: 0.45;
+      }
     }
   }
 }

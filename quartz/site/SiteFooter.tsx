@@ -4,15 +4,20 @@ import {
   QuartzComponentProps,
 } from "../components/types"
 import { classNames } from "../util/lang"
+// @ts-ignore
+import script from "./scripts/copyEmail.inline"
 
+const email = "vishruth@ucsd.edu"
 const links = [
-  { label: "GitHub", href: "https://github.com/vishruthb" },
-  { label: "LinkedIn", href: "https://linkedin.com/in/vishruthb" },
-  { label: "X", href: "https://x.com/vishruthbh" },
-  { label: "Email", href: "mailto:vishruth@ucsd.edu" },
+  { label: "github", href: "https://github.com/vishruthb" },
+  { label: "linkedin", href: "https://linkedin.com/in/vishruthb" },
+  { label: "x", href: "https://x.com/vishruthbh" },
 ]
 
-/** The footer under every page: the credit on the left, where to find me on the right. */
+/**
+ * The footer under every page: the credit on the left, and on the right the same
+ * links (and copy-email button) as vishruthb.github.io.
+ */
 const SiteFooter: QuartzComponent = ({ fileData, displayClass }: QuartzComponentProps) => {
   // the "not found" page stays bare
   if (fileData.slug === "404") return null
@@ -26,18 +31,28 @@ const SiteFooter: QuartzComponent = ({ fileData, displayClass }: QuartzComponent
         </a>
         .
       </p>
-      <nav class="site-footer-links" aria-label="Elsewhere">
+      <nav class="site-footer-links" aria-label="site links">
         {links.map(({ label, href }) => (
-          <a
-            href={href}
-            {...(href.startsWith("mailto:") ? {} : { target: "_blank", rel: "noopener" })}
-          >
+          <a class="site-footer-link" href={href} target="_blank" rel="noopener noreferrer">
             {label}
           </a>
         ))}
+        <button
+          class="site-footer-link email-copy"
+          type="button"
+          data-copy-email={email}
+          data-copy-label="email"
+          data-copy-success-label="copied"
+          data-copy-success-aria-label="email copied to clipboard"
+          aria-label="copy email address"
+        >
+          email
+        </button>
       </nav>
     </footer>
   )
 }
+
+SiteFooter.afterDOMLoaded = script
 
 export default (() => SiteFooter) satisfies QuartzComponentConstructor
