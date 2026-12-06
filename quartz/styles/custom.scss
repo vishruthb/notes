@@ -4,11 +4,13 @@
 // Fonts (theme.fontOrigin: local). Files live in quartz/static/font/; the two
 // needed for first paint are preloaded in quartz/components/Head.tsx.
 // ---------------------------------------------------------------------------
+// Signifier comes in one weight, so the face answers for every weight and the
+// browser never fakes a bold.
 @font-face {
-  font-family: "ABC Otto";
-  src: url("static/font/ABCOtto-Regular.woff2") format("woff2");
+  font-family: "Signifier";
+  src: url("static/font/Signifier-Light.woff2") format("woff2");
   font-style: normal;
-  font-weight: 400;
+  font-weight: 1 1000;
   font-display: swap;
 }
 
@@ -56,25 +58,57 @@
 // Tokens. Colors from quartz.config.yaml arrive as --light, --lightgray,
 // --gray, --darkgray (body text), --dark (ink), --secondary (accent).
 // ---------------------------------------------------------------------------
-$sidebarWidth: 224px;
+$sidebarWidth: 240px;
 $contentWidth: 800px;
 $contentPadding: 32px;
-$topSpace: 128px;
+// the same air above the name as on vishruthb.github.io
+$topSpace: clamp(2.25rem, 1.5rem + 4vw, 5rem);
 $menuEase: cubic-bezier(0.2, 0.8, 0.2, 1);
 
 :root {
-  --headerFont: "ABC Otto", "Times New Roman", Times, serif;
-  --titleFont: "ABC Otto", "Times New Roman", Times, serif;
+  --headerFont: "Signifier", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --titleFont: "Signifier", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --bodyFont:
     "ABC Diatype", system-ui, -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
   --codeFont: "ABC Diatype Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  --ink-strong: #201f23;
-  --nav: #8f8f91;
-  --card: #f2f2f3;
-  --code-bg: #f8f8f8;
-  --rule: color-mix(in srgb, var(--lightgray) 55%, transparent);
-  --accent-soft: color-mix(in srgb, var(--secondary) 35%, transparent);
+  // The notes' colour on vishruthb.github.io is green: the colour itself, a light shade
+  // of it for the box you are in, and a paler one for a box under the pointer. The pale
+  // coral and blue belong to the site's other sections, for the links that lead to them.
+  --accent: #87aa88;
+  --accent-tint: #d3ddcf;
+  --accent-pale: #e5e9df;
+  --yellow: #fbd45b;
+  --coral-pale: #f7e2db;
+  --blue-pale: #e5eae9;
+
+  --ink-strong: #1f1e1a;
+  --nav: #6f6c64;
+  --card: #ebeae4;
+  --code-bg: #ebeae4;
+  --rule: var(--lightgray);
+  --accent-soft: var(--accent);
+}
+
+// Moving between the notes and the rest of the site is a short fade, and the name and
+// the sections slide to where the next page has them (both sites share these names).
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  .site-name > a {
+    view-transition-name: site-name;
+  }
+
+  .site-sections {
+    view-transition-name: site-sections;
+  }
+
+  ::view-transition-group(*) {
+    animation-duration: 0.26s;
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -87,9 +121,9 @@ html {
 }
 
 body {
-  font-size: 15px;
-  line-height: 1.5;
-  letter-spacing: 0.02em;
+  font-size: 16px;
+  line-height: 1.6;
+  letter-spacing: 0;
 }
 
 button,
@@ -101,16 +135,16 @@ select {
 }
 
 :focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--secondary) 55%, transparent);
+  outline: 2px solid var(--dark);
   outline-offset: 2px;
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--secondary) 22%, transparent);
+  background: var(--accent);
   color: var(--dark);
 }
 
-// Otto ships in one weight, so headings never go bold
+// Signifier ships in one weight, so headings never go bold
 h1,
 h2,
 h3,
@@ -120,7 +154,7 @@ h6 {
   font-family: var(--headerFont);
   font-weight: 400;
   color: var(--dark);
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
 }
 
 a {
@@ -236,27 +270,13 @@ b {
     }
 
     @media all and ($mobile) {
-      // a slim top bar: title on the left, search and menu on the right
+      // the top of the page: the name on the left, search and menu on the right, and the
+      // sections under them. It scrolls away with the page, as on the rest of the site.
       & .sidebar.left {
-        position: sticky;
-        top: 0;
-        z-index: 50;
-        gap: 18px;
+        flex-wrap: wrap;
+        gap: 10px 18px;
         align-items: center;
-        margin: 0 -24px;
-        padding: 16px 24px;
-
-        // The frosted bar is a pseudo-element: a backdrop-filter on the sidebar itself would
-        // make it the containing block of the full-screen menu and search overlays inside it.
-        &::before {
-          content: "";
-          position: absolute;
-          inset: 0;
-          z-index: -1;
-          background: color-mix(in srgb, var(--light) 90%, transparent);
-          backdrop-filter: blur(8px);
-          -webkit-backdrop-filter: blur(8px);
-        }
+        padding: $topSpace 0 0;
       }
 
       & .page-header {
@@ -275,16 +295,78 @@ b {
 // ---------------------------------------------------------------------------
 // Sidebar: wordmark, nav tree, search
 // ---------------------------------------------------------------------------
-.page-title {
+.site-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+
+  // on a phone its two parts are laid out by the top bar itself
+  @media all and ($mobile) {
+    display: contents;
+  }
+}
+
+.site-name {
   margin: 0;
   font-family: var(--headerFont);
   font-size: 19px;
   font-weight: 400;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  line-height: 1.3;
 
   a {
     color: var(--dark);
+  }
+}
+
+// The three sections, each in a square box, as in the header of the rest of the site: a
+// box takes a pale shade of its section's colour under the pointer, and the notes' own
+// box is a light green, since this is where you are.
+.site-sections {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  font-family: var(--headerFont);
+  font-size: 15px;
+  line-height: 1.3;
+
+  @media all and ($mobile) {
+    order: 10;
+    flex-basis: 100%;
+  }
+
+  a {
+    --tone-pale: var(--accent-pale);
+
+    padding: 0.14em 0.4em 0.18em;
+    color: var(--darkgray);
+    transition:
+      background-color 0.18s ease,
+      color 0.18s ease;
+
+    &[href*="writing"] {
+      --tone-pale: var(--coral-pale);
+    }
+
+    &[href*="research"] {
+      --tone-pale: var(--blue-pale);
+    }
+
+    &:hover,
+    &:focus-visible {
+      background: var(--tone-pale);
+      color: var(--dark);
+    }
+
+    &[aria-current] {
+      background: var(--accent-tint);
+      color: var(--dark);
+    }
+
+    @media (pointer: coarse) {
+      padding-top: 0.4em;
+      padding-bottom: 0.44em;
+    }
   }
 }
 
@@ -401,7 +483,7 @@ b {
     font-size: 14px;
     font-weight: 400;
     line-height: 21px;
-    letter-spacing: 0.02em;
+    letter-spacing: 0;
     color: var(--nav);
     opacity: 1;
     transition: color 0.15s ease;
@@ -412,6 +494,25 @@ b {
   .folder-container:hover,
   li:has(> .folder-outer.open) > .folder-container {
     color: var(--ink-strong);
+  }
+
+  // the note you are reading sits in a light green box, like the section you are in
+  ul li > a {
+    padding: 1px 6px;
+    margin: -1px -6px;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    transition:
+      color 0.15s ease,
+      background-color 0.15s ease;
+
+    &:hover {
+      background: var(--accent-pale);
+    }
+
+    &.active {
+      background: var(--accent-tint);
+    }
   }
 
   .folder-container div > button span {
@@ -467,7 +568,7 @@ b {
     padding: 0 9px;
     gap: 7px;
     border: 1px solid var(--lightgray);
-    border-radius: 6px;
+    border-radius: 0;
     background: var(--light);
     font-size: 14px;
     line-height: 20px;
@@ -537,7 +638,7 @@ b {
   align-self: flex-start;
   margin-top: auto;
   padding: 4px;
-  border-radius: 6px;
+  border-radius: 0;
   color: var(--nav);
   transition:
     color 0.15s ease,
@@ -568,9 +669,9 @@ b {
     bottom: calc(100% + 4px);
     left: 0;
     padding: 1px 5px;
-    border-radius: 4px;
+    border-radius: 0;
     background: var(--card);
-    color: var(--gray);
+    color: var(--darkgray);
     font-size: 12px;
     line-height: 18px;
     white-space: nowrap;
@@ -631,7 +732,7 @@ body.md-mode {
   margin: 0;
   font-size: 26px;
   line-height: 1.3;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.01em;
   text-wrap: balance;
 }
 
@@ -652,9 +753,9 @@ body.md-mode {
 
   a.internal.tag-link {
     padding: 1px 6px;
-    border-radius: 2px;
-    background: var(--card);
-    color: var(--darkgray);
+    border-radius: 0;
+    background: var(--accent-tint);
+    color: var(--dark);
     font-size: 13px;
   }
 }
@@ -673,13 +774,13 @@ article,
   h1 {
     margin: 40px 0 12px;
     font-size: 22px;
-    letter-spacing: -0.02em;
+    letter-spacing: 0;
   }
 
   h2 {
     margin: 32px 0 10px;
     font-size: 18px;
-    letter-spacing: -0.015em;
+    letter-spacing: 0;
   }
 
   h3,
@@ -691,7 +792,7 @@ article,
     font-size: 14px;
     font-weight: 500;
     line-height: 1.3;
-    letter-spacing: 0.02em;
+    letter-spacing: 0;
   }
 
   h4,
@@ -713,45 +814,60 @@ article,
     margin: 4px 0;
   }
 
+  // A link is dark text on a marker stroke of green: a band along the foot of the word.
+  // Under the pointer a dark block wipes in from the left and the word turns green; when
+  // the pointer leaves, the block goes out to the right. The same link as on the rest of
+  // the site.
   a {
-    color: var(--secondary);
-    text-decoration: underline;
-    text-decoration-color: var(--accent-soft);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
+    padding: 0 0.14em;
+    border-radius: 0;
+    color: var(--dark);
+    line-height: inherit;
+    text-decoration: none;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    background-color: transparent;
+    background-image:
+      linear-gradient(var(--dark), var(--dark)), linear-gradient(var(--accent), var(--accent));
+    background-repeat: no-repeat;
+    // the dark block is anchored right while hidden, so it leaves that way
+    background-position:
+      100% 100%,
+      0 100%;
+    background-size:
+      0% 100%,
+      100% 0.46em;
     transition:
-      color 0.15s ease,
-      text-decoration-color 0.15s ease;
+      background-size 0.34s cubic-bezier(0.2, 0.8, 0.2, 1),
+      color 0.2s ease;
 
-    &:hover {
-      color: var(--secondary);
-      text-decoration-color: currentColor;
-    }
-
-    &.internal {
-      padding: 0 3px;
-      border-radius: 2px;
-      line-height: inherit;
-      -webkit-box-decoration-break: clone;
-      box-decoration-break: clone;
+    &:hover,
+    &:focus-visible {
+      color: var(--accent);
+      background-position:
+        0 100%,
+        0 100%;
+      background-size:
+        100% 100%,
+        100% 0.46em;
     }
 
     &.external .external-icon > path {
       fill: currentColor;
     }
 
-    // heading anchors are icons, not links in the text
-    &[role="anchor"] {
+    // heading anchors and tags are not links in the text
+    &[role="anchor"],
+    &.tag-link {
       padding: 0;
       background: none;
-      text-decoration: none;
       color: var(--gray);
     }
   }
 
   :not(pre) > code {
     padding: 1px 4px;
-    border-radius: 3px;
+    border-radius: 0;
     background: var(--card);
     color: var(--dark);
     font-size: 0.87em;
@@ -764,8 +880,8 @@ article,
 
   pre {
     padding: 0 16px;
-    border: 0;
-    border-radius: 4px;
+    border: 1px solid var(--lightgray);
+    border-radius: 0;
     background: var(--code-bg);
     letter-spacing: 0;
 
@@ -773,6 +889,15 @@ article,
       padding: 14px 0;
       font-size: 13px;
       line-height: 1.5;
+
+      // code is set in ink, as on the rest of the site; only its comments are quieter
+      span[style] {
+        color: var(--dark) !important;
+      }
+
+      span[data-token-type="comment"] {
+        color: var(--nav) !important;
+      }
 
       // no line numbers
       > [data-line] {
@@ -789,7 +914,7 @@ article,
   blockquote {
     margin: 16px 0;
     padding-left: 16px;
-    border-left: 2px solid var(--lightgray);
+    border-left: 2px solid var(--accent);
   }
 
   hr {
@@ -797,7 +922,7 @@ article,
   }
 
   img {
-    border-radius: 6px;
+    border-radius: 0;
   }
 
   .table-container > table {
@@ -825,7 +950,7 @@ article,
     --color: var(--secondary);
 
     margin: 16px 0;
-    border-radius: 4px;
+    border-radius: 0;
 
     .callout-title {
       padding: 14px 0 0;
@@ -837,8 +962,16 @@ article,
     }
   }
 
+  // a formula too wide for the column scrolls inside its own box
+  .katex-display {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 2px 0;
+  }
+
   .text-highlight {
-    border-radius: 2px;
+    border-radius: 0;
+    color: var(--dark);
   }
 }
 
@@ -858,7 +991,7 @@ article > .markdown-preview-view > :first-child :is(h1, h2, h3) {
     font-size: 14px;
     font-weight: 400;
     line-height: 21px;
-    letter-spacing: 0.02em;
+    letter-spacing: 0;
     color: var(--ink-strong);
   }
 }
@@ -1038,10 +1171,10 @@ footer {
       font-family: var(--codeFont);
       font-size: 0.835rem;
       line-height: inherit;
-      letter-spacing: 0.02em;
+      letter-spacing: 0;
       text-transform: uppercase;
       text-decoration: none;
-      color: #6a6a6a;
+      color: var(--darkgray);
       opacity: 0.7;
       cursor: pointer;
       transition:
@@ -1051,7 +1184,7 @@ footer {
       &:not(:last-child)::after {
         content: "/";
         margin-left: var(--nav-gap);
-        color: #999999;
+        color: var(--nav);
         text-transform: none;
         pointer-events: none;
         user-select: none;
@@ -1060,7 +1193,7 @@ footer {
       &:hover,
       &:focus-visible,
       &:active {
-        color: #747474;
+        color: var(--dark);
         opacity: 1;
       }
     }
@@ -1113,7 +1246,7 @@ footer {
         font-size: 15px;
         font-weight: 400;
         line-height: 1.5;
-        letter-spacing: 0.02em;
+        letter-spacing: 0;
 
         > a {
           padding: 0;
@@ -1153,13 +1286,12 @@ footer {
       height: 44px;
       margin-bottom: 8px;
       padding: 0 14px;
-      border: 1px solid var(--lightgray);
-      border-radius: 8px;
-      box-shadow:
-        0 1px 2px rgba(32, 31, 35, 0.04),
-        0 12px 32px rgba(32, 31, 35, 0.08);
+      border: 1px solid var(--dark);
+      border-radius: 0;
+      box-shadow: none;
+      background: var(--light);
       font-size: 15px;
-      letter-spacing: 0.02em;
+      letter-spacing: 0;
       color: var(--dark);
 
       &::placeholder {
@@ -1168,7 +1300,7 @@ footer {
 
       &:focus,
       &:focus-visible {
-        border-color: var(--gray);
+        border-color: var(--dark);
         outline: none;
       }
     }
@@ -1179,17 +1311,16 @@ footer {
       padding: 0 14px;
       font-size: 15px;
       line-height: 44px;
-      letter-spacing: 0.02em;
+      letter-spacing: 0;
     }
 
     > .search-prompt > .search-layout {
       height: auto;
       max-height: min(60vh, 520px);
-      border: 1px solid var(--lightgray);
-      border-radius: 8px;
-      box-shadow:
-        0 1px 2px rgba(32, 31, 35, 0.04),
-        0 12px 32px rgba(32, 31, 35, 0.08);
+      border: 1px solid var(--dark);
+      border-radius: 0;
+      box-shadow: none;
+      background: var(--light);
 
       > .results-container {
         padding: 6px;
@@ -1197,21 +1328,21 @@ footer {
         .result-card {
           padding: 9px 10px;
           border-bottom: 0;
-          border-radius: 5px;
+          border-radius: 0;
           line-height: 1.45;
           transition: background-color 0.12s ease;
 
           &:hover,
           &:focus,
           &.focus {
-            background: var(--card);
+            background: var(--accent-tint);
           }
 
           > h3 {
             font-family: var(--bodyFont);
             font-size: 14px;
             font-weight: 500;
-            letter-spacing: 0.02em;
+            letter-spacing: 0;
             color: var(--dark);
           }
 
@@ -1236,9 +1367,9 @@ footer {
   }
 
   .highlight {
-    border-radius: 2px;
-    background: color-mix(in srgb, var(--secondary) 18%, transparent);
-    color: inherit;
+    border-radius: 0;
+    background: var(--yellow);
+    color: var(--dark);
   }
 }
 
@@ -1253,14 +1384,13 @@ footer {
     width: 380px;
     max-height: 300px;
     padding: 18px 20px 0;
-    border: 1px solid var(--lightgray);
-    border-radius: 8px;
-    box-shadow:
-      0 1px 2px rgba(32, 31, 35, 0.04),
-      0 12px 32px rgba(32, 31, 35, 0.08);
+    border: 1px solid var(--dark);
+    border-radius: 0;
+    box-shadow: none;
+    background: var(--light);
     font-size: 13px;
     line-height: 1.55;
-    letter-spacing: 0.02em;
+    letter-spacing: 0;
     color: var(--darkgray);
     // scrollable, but it ends in a fade instead of a scrollbar and a hard cut
     scrollbar-width: none;
@@ -1286,7 +1416,7 @@ footer {
       margin: 0;
       font-size: 17px;
       line-height: 1.3;
-      letter-spacing: -0.02em;
+      letter-spacing: 0;
     }
 
     .content-meta {
@@ -1311,7 +1441,7 @@ footer {
         font-size: 13px;
         font-weight: 500;
         line-height: 1.4;
-        letter-spacing: 0.02em;
+        letter-spacing: 0;
         color: var(--dark);
       }
 
@@ -1387,38 +1517,10 @@ body[data-slug="404"] .center > article {
     margin: 0 0 8px;
     font-size: 26px;
     line-height: 1.3;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.01em;
   }
 
   > p {
     margin: 0 0 16px;
   }
-}
-
-// the painting at the top of the welcome page
-article img[src*="notes-landing"] {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin: 0.25rem 0 1.25rem;
-  border-radius: 8px;
-}
-
-// The painting that closes a page. It runs the full width of the window and sits
-// below everything else, sidebar included, so it is only reached by scrolling on.
-.page > #quartz-body {
-  min-height: 100vh;
-}
-
-.page > .page-end-painting {
-  display: block;
-  // it ends flush with the bottom of the page, square to the window's edges
-  margin: 0;
-  border-radius: 0;
-  width: 100%;
-  height: clamp(190px, 30vw, 460px);
-  object-fit: cover;
-  object-position: center 58%;
-  // the top edge melts into the page instead of starting on a hard line
-  mask-image: linear-gradient(to bottom, transparent, #000 38%);
 }

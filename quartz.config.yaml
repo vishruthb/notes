@@ -17,30 +17,33 @@ configuration:
     fontOrigin: local
     cdnCaching: false
     typography:
-      header: ABC Otto
+      header: Signifier
       body: ABC Diatype
       code: ABC Diatype Mono
+    # The palette of vishruthb.github.io: its paper grey, its inks, and green, the colour
+    # of the notes. "secondary" is green darkened until it reads as text; the green itself
+    # and its light shade fill boxes (see --accent in quartz/styles/custom.scss).
     colors:
       lightMode:
-        light: "#ffffff"
-        lightgray: "#ececed"
-        gray: "#a2a2a2"
-        darkgray: "#767676"
-        dark: "#2c2b31"
-        secondary: "#3772ff"
-        tertiary: "#1f52d6"
-        highlight: rgba(55, 114, 255, 0.08)
-        textHighlight: rgba(55, 114, 255, 0.18)
+        light: "#f5f4ee"
+        lightgray: "#d7d6d0"
+        gray: "#7c7970"
+        darkgray: "#55534b"
+        dark: "#1f1e1a"
+        secondary: "#557657"
+        tertiary: "#1f1e1a"
+        highlight: "#d3ddcf"
+        textHighlight: "#fbd45b"
       darkMode:
-        light: "#161618"
-        lightgray: "#2b2b2f"
-        gray: "#6b6b70"
-        darkgray: "#a2a2a8"
-        dark: "#ececed"
-        secondary: "#6b96ff"
-        tertiary: "#8fb0ff"
-        highlight: rgba(55, 114, 255, 0.15)
-        textHighlight: rgba(55, 114, 255, 0.3)
+        light: "#f5f4ee"
+        lightgray: "#d7d6d0"
+        gray: "#7c7970"
+        darkgray: "#55534b"
+        dark: "#1f1e1a"
+        secondary: "#557657"
+        tertiary: "#1f1e1a"
+        highlight: "#d3ddcf"
+        textHighlight: "#fbd45b"
   links:
     markdownLinkResolution: shortest
   contentIndex:
@@ -184,7 +187,7 @@ plugins:
       position: beforeBody
       priority: 30
   - source: "@quartz-community/page-title"
-    enabled: true
+    enabled: false
     layout:
       position: left
       priority: 10

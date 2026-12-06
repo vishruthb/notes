@@ -461,18 +461,6 @@ export function renderPage(
               }),
             ]}
           </Body>
-          {/* a painting closes every page but the welcome page, which opens with its own */}
-          {slug !== "index" && slug !== "404" && (
-            <img
-              class="page-end-painting"
-              src={`${basePath}/static/footer-painting.jpg`}
-              alt=""
-              width="2400"
-              height="1040"
-              loading="lazy"
-              decoding="async"
-            />
-          )}
         </div>
       </body>
       {pageResources.js
