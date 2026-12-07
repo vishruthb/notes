@@ -82,10 +82,9 @@ $menuEase: cubic-bezier(0.2, 0.8, 0.2, 1);
   --labelFont: "DejaVu Sans Mono", ui-monospace, Menlo, Consolas, monospace;
   --codeFont: "ABC Diatype Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  // The notes' colour on vishruthb.github.io is green: the colour itself for underlines
-  // and highlights, and a light shade of it for boxes.
+  // The notes' colour on vishruthb.github.io is green, for underlines and highlights.
+  // Boxes are grey (--card).
   --accent: #87aa88;
-  --accent-tint: #d3ddcf;
   --yellow: #fbd45b;
   // the one shadow on the site: what a box casts when it is raised, under the pointer or
   // floating over the page
@@ -720,7 +719,7 @@ body.md-mode {
   a.internal.tag-link {
     padding: 1px 6px;
     border-radius: 0;
-    background: var(--accent-tint);
+    background: var(--card);
     color: var(--dark);
     font-size: 13px;
   }
