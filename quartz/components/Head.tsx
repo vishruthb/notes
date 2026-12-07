@@ -47,7 +47,7 @@ export default (() => {
     const path = url.pathname as FullSlug
     const baseDir = fileData.slug === "404" ? path : pathToRoot(fileData.slug!)
     // fonts every page needs for its first paint (declared in styles/custom.scss)
-    const preloadFonts = ["ABCDiatype-Regular.woff2", "Signifier-Light.woff2"].map((font) =>
+    const preloadFonts = ["ABCDiatype-Regular.woff2", "Signifier-Light.woff2", "DejaVuSansMono.woff2"].map((font) =>
       joinSegments(baseDir, "static/font", font),
     )
 

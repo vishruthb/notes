@@ -2,7 +2,7 @@
 
 // ---------------------------------------------------------------------------
 // Fonts (theme.fontOrigin: local). Files live in quartz/static/font/; the two
-// needed for first paint are preloaded in quartz/components/Head.tsx.
+// needed for first paint and the small one for the header's links are preloaded in quartz/components/Head.tsx.
 // ---------------------------------------------------------------------------
 // Signifier comes in one weight, so the face answers for every weight and the
 // browser never fakes a bold.
@@ -11,6 +11,15 @@
   src: url("static/font/Signifier-Light.woff2") format("woff2");
   font-style: normal;
   font-weight: 1 1000;
+  font-display: swap;
+}
+
+// the small rows of links: the site's sections and the profiles
+@font-face {
+  font-family: "DejaVu Sans Mono";
+  src: url("static/font/DejaVuSansMono.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
   font-display: swap;
 }
 
@@ -70,6 +79,7 @@ $menuEase: cubic-bezier(0.2, 0.8, 0.2, 1);
   --titleFont: "Signifier", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --bodyFont:
     "ABC Diatype", system-ui, -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --labelFont: "DejaVu Sans Mono", ui-monospace, Menlo, Consolas, monospace;
   --codeFont: "ABC Diatype Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   // The notes' colour on vishruthb.github.io is green: the colour itself for underlines
@@ -86,27 +96,6 @@ $menuEase: cubic-bezier(0.2, 0.8, 0.2, 1);
   --code-bg: #ebeae4;
   --rule: var(--lightgray);
   --accent-soft: var(--accent);
-}
-
-// Moving between the notes and the rest of the site is a short fade, and the name and
-// the sections slide to where the next page has them (both sites share these names).
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
-  }
-
-  .site-name > a {
-    view-transition-name: site-name;
-  }
-
-  .site-sections {
-    view-transition-name: site-sections;
-  }
-
-  ::view-transition-group(*) {
-    animation-duration: 0.26s;
-    animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
 }
 
 // ---------------------------------------------------------------------------
@@ -317,14 +306,16 @@ b {
   }
 }
 
-// The three sections, plain serif words as in the header of the rest of the site. Notes is
-// underlined in green, since this is where you are.
+// The three sections, a row of small capitals in the mono as in the header of the rest
+// of the site. Notes is underlined in green, since this is where you are.
 .site-sections {
   display: flex;
   flex-wrap: wrap;
-  gap: 2px 1.05em;
-  font-family: var(--headerFont);
-  font-size: 15px;
+  gap: 2px 1.5em;
+  font-family: var(--labelFont);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
   line-height: 1.3;
 
   @media all and ($mobile) {
@@ -333,7 +324,7 @@ b {
   }
 
   a {
-    padding: 0.14em 0 0.18em;
+    padding: 0.3em 0;
     color: var(--nav);
     transition: color 0.18s ease;
 
@@ -346,13 +337,13 @@ b {
       color: var(--dark);
       text-decoration: underline;
       text-decoration-color: var(--accent);
-      text-decoration-thickness: var(--line);
-      text-underline-offset: 0.24em;
+      text-decoration-thickness: 0.16em;
+      text-underline-offset: 0.36em;
     }
 
     @media (pointer: coarse) {
-      padding-top: 0.4em;
-      padding-bottom: 0.44em;
+      padding-top: 0.7em;
+      padding-bottom: 0.7em;
     }
   }
 }
@@ -1125,10 +1116,10 @@ footer {
       border: 0;
       border-radius: 0;
       background: none;
-      font-family: var(--codeFont);
-      font-size: 0.835rem;
+      font-family: var(--labelFont);
+      font-size: 12px;
       line-height: inherit;
-      letter-spacing: 0;
+      letter-spacing: 0.02em;
       text-transform: uppercase;
       text-decoration: none;
       color: var(--darkgray);
