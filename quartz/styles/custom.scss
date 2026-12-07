@@ -72,15 +72,13 @@ $menuEase: cubic-bezier(0.2, 0.8, 0.2, 1);
     "ABC Diatype", system-ui, -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
   --codeFont: "ABC Diatype Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  // The notes' colour on vishruthb.github.io is green: the colour itself, a light shade
-  // of it for the box you are in, and a paler one for a box under the pointer. The pale
-  // coral and blue belong to the site's other sections, for the links that lead to them.
+  // The notes' colour on vishruthb.github.io is green: the colour itself for underlines
+  // and highlights, and a light shade of it for boxes.
   --accent: #87aa88;
   --accent-tint: #d3ddcf;
-  --accent-pale: #e5e9df;
   --yellow: #fbd45b;
-  --coral-pale: #f7e2db;
-  --blue-pale: #e5eae9;
+  // the weight of every coloured underline
+  --line: 0.13em;
 
   --ink-strong: #1f1e1a;
   --nav: #6f6c64;
@@ -319,13 +317,12 @@ b {
   }
 }
 
-// The three sections, each in a square box, as in the header of the rest of the site: a
-// box takes a pale shade of its section's colour under the pointer, and the notes' own
-// box is a light green, since this is where you are.
+// The three sections, plain serif words as in the header of the rest of the site. Notes is
+// underlined in green, since this is where you are.
 .site-sections {
   display: flex;
   flex-wrap: wrap;
-  gap: 2px;
+  gap: 2px 1.05em;
   font-family: var(--headerFont);
   font-size: 15px;
   line-height: 1.3;
@@ -336,31 +333,21 @@ b {
   }
 
   a {
-    --tone-pale: var(--accent-pale);
-
-    padding: 0.14em 0.4em 0.18em;
-    color: var(--darkgray);
-    transition:
-      background-color 0.18s ease,
-      color 0.18s ease;
-
-    &[href*="writing"] {
-      --tone-pale: var(--coral-pale);
-    }
-
-    &[href*="research"] {
-      --tone-pale: var(--blue-pale);
-    }
+    padding: 0.14em 0 0.18em;
+    color: var(--nav);
+    transition: color 0.18s ease;
 
     &:hover,
     &:focus-visible {
-      background: var(--tone-pale);
       color: var(--dark);
     }
 
     &[aria-current] {
-      background: var(--accent-tint);
       color: var(--dark);
+      text-decoration: underline;
+      text-decoration-color: var(--accent);
+      text-decoration-thickness: var(--line);
+      text-underline-offset: 0.24em;
     }
 
     @media (pointer: coarse) {
@@ -496,23 +483,12 @@ b {
     color: var(--ink-strong);
   }
 
-  // the note you are reading sits in a light green box, like the section you are in
-  ul li > a {
-    padding: 1px 6px;
-    margin: -1px -6px;
-    -webkit-box-decoration-break: clone;
-    box-decoration-break: clone;
-    transition:
-      color 0.15s ease,
-      background-color 0.15s ease;
-
-    &:hover {
-      background: var(--accent-pale);
-    }
-
-    &.active {
-      background: var(--accent-tint);
-    }
+  // the note you are reading is underlined in green, like the section you are in
+  ul li > a.active {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: var(--line);
+    text-underline-offset: 0.24em;
   }
 
   .folder-container div > button span {
@@ -814,42 +790,23 @@ article,
     margin: 4px 0;
   }
 
-  // A link is dark text on a marker stroke of green: a band along the foot of the word.
-  // Under the pointer a dark block wipes in from the left and the word turns green; when
-  // the pointer leaves, the block goes out to the right. The same link as on the rest of
-  // the site.
+  // A link is dark text underlined in green. Under the pointer or the keyboard the word
+  // is highlighted in green. The same link as on the rest of the site.
   a {
-    padding: 0 0.14em;
     border-radius: 0;
     color: var(--dark);
     line-height: inherit;
-    text-decoration: none;
-    -webkit-box-decoration-break: clone;
-    box-decoration-break: clone;
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: var(--line);
+    text-underline-offset: 0.2em;
+    text-decoration-skip-ink: none;
     background-color: transparent;
-    background-image:
-      linear-gradient(var(--dark), var(--dark)), linear-gradient(var(--accent), var(--accent));
-    background-repeat: no-repeat;
-    // the dark block is anchored right while hidden, so it leaves that way
-    background-position:
-      100% 100%,
-      0 100%;
-    background-size:
-      0% 100%,
-      100% 0.46em;
-    transition:
-      background-size 0.34s cubic-bezier(0.2, 0.8, 0.2, 1),
-      color 0.2s ease;
+    transition: background-color 0.15s ease;
 
     &:hover,
     &:focus-visible {
-      color: var(--accent);
-      background-position:
-        0 100%,
-        0 100%;
-      background-size:
-        100% 100%,
-        100% 0.46em;
+      background-color: var(--accent);
     }
 
     &.external .external-icon > path {
@@ -859,9 +816,9 @@ article,
     // heading anchors and tags are not links in the text
     &[role="anchor"],
     &.tag-link {
-      padding: 0;
       background: none;
       color: var(--gray);
+      text-decoration: none;
     }
   }
 
@@ -914,7 +871,7 @@ article,
   blockquote {
     margin: 16px 0;
     padding-left: 16px;
-    border-left: 2px solid var(--accent);
+    border-left: 1px solid var(--nav);
   }
 
   hr {
