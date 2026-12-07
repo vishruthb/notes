@@ -87,6 +87,9 @@ $menuEase: cubic-bezier(0.2, 0.8, 0.2, 1);
   --accent: #87aa88;
   --accent-tint: #d3ddcf;
   --yellow: #fbd45b;
+  // the one shadow on the site: what a box casts when it is raised, under the pointer or
+  // floating over the page
+  --lift: 0 1px 2px rgb(31 30 26 / 0.06), 0 10px 24px -10px rgb(31 30 26 / 0.28);
   // the weight of every coloured underline
   --line: 0.13em;
 
@@ -542,7 +545,7 @@ b {
     color: var(--nav);
     transition:
       color 0.15s ease,
-      border-color 0.15s ease;
+      box-shadow 0.2s ease;
 
     > p {
       margin: 0;
@@ -561,15 +564,11 @@ b {
       }
     }
 
+    // raised under the pointer, like every box on the site
     &:hover,
     &:focus-visible {
-      border-color: var(--gray);
+      box-shadow: var(--lift);
       color: var(--ink-strong);
-    }
-
-    // the border is the focus indicator; a ring on top of it reads as two outlines
-    &:focus-visible {
-      outline: none;
     }
   }
 
@@ -1202,8 +1201,12 @@ footer {
           color: var(--dark);
           text-decoration: none;
 
-          &:hover {
-            color: var(--secondary);
+          &:hover,
+          &:focus-visible {
+            text-decoration: underline;
+            text-decoration-color: var(--accent);
+            text-decoration-thickness: var(--line);
+            text-underline-offset: 0.2em;
           }
         }
       }
@@ -1234,9 +1237,9 @@ footer {
       height: 44px;
       margin-bottom: 8px;
       padding: 0 14px;
-      border: 1px solid var(--dark);
+      border: 1px solid var(--lightgray);
       border-radius: 0;
-      box-shadow: none;
+      box-shadow: var(--lift);
       background: var(--light);
       font-size: 15px;
       letter-spacing: 0;
@@ -1248,7 +1251,7 @@ footer {
 
       &:focus,
       &:focus-visible {
-        border-color: var(--dark);
+        border-color: var(--gray);
         outline: none;
       }
     }
@@ -1265,9 +1268,9 @@ footer {
     > .search-prompt > .search-layout {
       height: auto;
       max-height: min(60vh, 520px);
-      border: 1px solid var(--dark);
+      border: 1px solid var(--lightgray);
       border-radius: 0;
-      box-shadow: none;
+      box-shadow: var(--lift);
       background: var(--light);
 
       > .results-container {
@@ -1278,12 +1281,17 @@ footer {
           border-bottom: 0;
           border-radius: 0;
           line-height: 1.45;
-          transition: background-color 0.12s ease;
+          transition: box-shadow 0.15s ease;
 
+          // the result you are on is raised, like a card on the rest of the site
           &:hover,
           &:focus,
           &.focus {
-            background: var(--accent-tint);
+            position: relative;
+            background: var(--light);
+            box-shadow:
+              0 0 0 1px var(--lightgray),
+              var(--lift);
           }
 
           > h3 {
@@ -1332,9 +1340,9 @@ footer {
     width: 380px;
     max-height: 300px;
     padding: 18px 20px 0;
-    border: 1px solid var(--dark);
+    border: 1px solid var(--lightgray);
     border-radius: 0;
-    box-shadow: none;
+    box-shadow: var(--lift);
     background: var(--light);
     font-size: 13px;
     line-height: 1.55;
