@@ -86,9 +86,11 @@ $menuEase: cubic-bezier(0.2, 0.8, 0.2, 1);
   // Boxes are grey (--card).
   --accent: #87aa88;
   --yellow: #fbd45b;
-  // the one shadow on the site: what a box casts when it is raised, under the pointer or
-  // floating over the page
-  --lift: 0 1px 2px rgb(31 30 26 / 0.06), 0 10px 24px -10px rgb(31 30 26 / 0.28);
+  // A raised box, under the pointer or floating over the page, is white with a thin edge,
+  // and casts one hard shadow down and to the right in the same grey.
+  --raised: #fff;
+  --edge: #c4c2b3;
+  --lift: 5px 5px 0 var(--edge);
   // the weight of every coloured underline
   --line: 0.13em;
 
@@ -543,8 +545,9 @@ b {
     line-height: 20px;
     color: var(--nav);
     transition:
-      color 0.15s ease,
-      box-shadow 0.2s ease;
+      color 0.12s ease,
+      background-color 0.12s ease,
+      box-shadow 0.12s ease;
 
     > p {
       margin: 0;
@@ -566,6 +569,8 @@ b {
     // raised under the pointer, like every box on the site
     &:hover,
     &:focus-visible {
+      border-color: var(--edge);
+      background: var(--raised);
       box-shadow: var(--lift);
       color: var(--ink-strong);
     }
@@ -1236,10 +1241,10 @@ footer {
       height: 44px;
       margin-bottom: 8px;
       padding: 0 14px;
-      border: 1px solid var(--lightgray);
+      border: 1px solid var(--edge);
       border-radius: 0;
       box-shadow: var(--lift);
-      background: var(--light);
+      background: var(--raised);
       font-size: 15px;
       letter-spacing: 0;
       color: var(--dark);
@@ -1267,10 +1272,10 @@ footer {
     > .search-prompt > .search-layout {
       height: auto;
       max-height: min(60vh, 520px);
-      border: 1px solid var(--lightgray);
+      border: 1px solid var(--edge);
       border-radius: 0;
       box-shadow: var(--lift);
-      background: var(--light);
+      background: var(--raised);
 
       > .results-container {
         padding: 6px;
@@ -1287,9 +1292,9 @@ footer {
           &:focus,
           &.focus {
             position: relative;
-            background: var(--light);
+            background: var(--raised);
             box-shadow:
-              0 0 0 1px var(--lightgray),
+              inset 0 0 0 1px var(--edge),
               var(--lift);
           }
 
@@ -1339,10 +1344,10 @@ footer {
     width: 380px;
     max-height: 300px;
     padding: 18px 20px 0;
-    border: 1px solid var(--lightgray);
+    border: 1px solid var(--edge);
     border-radius: 0;
     box-shadow: var(--lift);
-    background: var(--light);
+    background: var(--raised);
     font-size: 13px;
     line-height: 1.55;
     letter-spacing: 0;
@@ -1363,7 +1368,7 @@ footer {
       position: sticky;
       bottom: 0;
       height: 36px;
-      background: linear-gradient(to bottom, transparent, var(--light) 85%);
+      background: linear-gradient(to bottom, rgb(255 255 255 / 0), var(--raised) 85%);
       pointer-events: none;
     }
 
